@@ -80,3 +80,22 @@ for (const view of ["전체", "픽업", "뽑기"]) {
   assert.equal(passes[0].price, 30000);
   assert(!d.views[view].some((p) => /DRINK PASS|MONK PASS/i.test(p.name)));
 }
+import { visible, tier } from "./docs/collections.js";
+assert.deepEqual([0.79999, 0.8, 0.99999, 1, 1.2].map(tier), [
+  "normal",
+  "high",
+  "high",
+  "excellent",
+  "excellent",
+]);
+const now = Date.parse("2026-12-30T05:00:00+09:00");
+for (const item of [
+  { hidden: true },
+  { batch: "a", start: "2026-12-31" },
+  { batch: "b", end: "2026-12-30" },
+]) {
+  assert(!visible(item, false, now));
+  assert(visible(item, true, now));
+}
+assert(visible({ batch: "b", end: "2026-12-30" }, false, now - 1));
+assert(visible({ hidden: false }, false));

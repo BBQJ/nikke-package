@@ -100,8 +100,35 @@ h1 {
   border-radius: 8px;
   margin-bottom: 5px;
 }
+
+.high {
+  --score: #89ceff;
+  --wash: #152f48;
+}
+.excellent {
+  --score: #ffda79;
+  --wash: #392e18;
+}
+.row.high,
+.row.excellent {
+  box-shadow: inset 3px 0 var(--score);
+  background: linear-gradient(95deg, var(--wash), #141e26 95%);
+}
 .row.chosen {
-  background: #122c2a;
+  border-color: var(--green);
+}
+.row.chosen .qty span {
+  color: var(--green);
+}
+.score,
+.row .rate {
+  color: var(--score, #d4e1e9);
+}
+.score.high,
+.score.excellent {
+  background: var(--wash);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--wash);
 }
 .name {
   display: grid;

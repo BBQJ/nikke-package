@@ -5,6 +5,8 @@ import {
   contents,
   groups,
   inGroup,
+  visible,
+  tier,
 } from "./collections.js";
 import { text, fmt, money, $ } from "./store.js";
 const clean = (s) => s.toLowerCase().replace(/\s/g, "");
@@ -65,7 +67,9 @@ export function compare(view, d, calc, open, render, quick = false) {
   const data = [
     tr(
       view + " 효율",
-      results.map((c) => percent(c.rate)),
+      results.map(
+        (c) => `<span class="score ${tier(c.rate)}">${percent(c.rate)}</span>`,
+      ),
       "best",
     ),
     tr(
@@ -123,7 +127,6 @@ export function renderList({
   rows,
   calc,
   num,
-  hidden,
   origin,
   warning,
 }) {
@@ -161,13 +164,14 @@ export function renderList({
   $("#compare").disabled = !picks.size;
   const query = clean($("#search").value);
   const order = $("#sort").selectedIndex;
+  const includeHidden = $("#hidden").checked;
+  const now = Date.now();
   const list = rows()
     .filter(
       (p) =>
+        visible(p, includeHidden, now) &&
         inGroup(p, view, group) &&
-        (only
-          ? num(p)
-          : group === christmas || !hidden(p) || $("#hidden").checked || query),
+        (!only || num(p)),
     )
     .map((p) => ({ p, items: contents(d, p, view), ...calc(p) }))
     .filter(
@@ -214,7 +218,7 @@ export function renderList({
         ]
           .filter(Boolean)
           .join(" · ");
-        return `<article class="row${q ? " chosen" : ""}" data-id="${p.id}" data-row="${p.row ?? ""}">
+        return `<article class="row ${tier(rate)}${q ? " chosen" : ""}" data-id="${p.id}" data-row="${p.row ?? ""}">
  <button class="name" data-action="detail"><span class="title">${status ? `<em>${text(status)}</em> ` : ""}${text(p.name.split("\n- ")[0])}<span aria-hidden="true"> ›</span></span>
  <span class="rate">${percent(rate)}</span>
  <span class="items">${chips(items) || "상세 구성 보기"}</span>
@@ -223,5 +227,5 @@ export function renderList({
  <div class="qty"><button aria-label="${origin(p)} 감소" data-action="minus" ${q ? "" : "disabled"}>−</button><span>${q}</span><button aria-label="${origin(p)} 추가" data-action="plus" ${q >= (p.limit ?? 300) ? "disabled" : ""}>+</button></div></div></article>`;
       })
       .join("") ||
-    '<p class="empty">조건에 맞는 상품이 없습니다. 다른 효율 탭이나 전체보기를 선택하세요.</p>';
+    '<p class="empty">조건에 맞는 상품이 없습니다. 필터와 숨김·종료 포함 설정을 확인하세요.</p>';
 }

@@ -1,3 +1,4 @@
+import { period } from "./register.js";
 // 2026년 12월 검수된 원장 행 매핑. 상품명 대신 탭과 원본 행으로 연결한다.
 const linked = {
   전체: {
@@ -124,4 +125,13 @@ export function contents(d, p, view) {
         .match(/^(.+?)\s+(?:×\s*)?([\d,.]+(?:K|개|시간|H|장)?)$/i);
       return match ? [match[1], match[2]] : [str, ""];
     });
+}
+
+export function visible(p, includeHidden, now = Date.now()) {
+  if (includeHidden) return true;
+  if (p.hidden) return false;
+  return !p.batch || !["판매 예정", "판매 종료"].includes(period(p, now));
+}
+export function tier(rate) {
+  return rate >= 1 ? "excellent" : rate >= 0.8 ? "high" : "normal";
 }

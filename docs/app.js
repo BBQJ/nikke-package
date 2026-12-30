@@ -18,9 +18,6 @@ const rows = () => d.views[view],
   calc = (p) => calculate(p, v, d.slots, state.picks, view);
 const selected = () => rows().filter(num);
 const origin = (p) => (p.batch ? p.batch + " · " + period(p) : p.row + "행");
-function hidden(p) {
-  return p.batch ? ["판매 예정", "판매 종료"].includes(period(p)) : p.hidden;
-}
 const warning = (p) => view === "전체" && [342, 343, 350, 351].includes(p.row);
 function summary() {
   let count = 0,
@@ -40,7 +37,7 @@ function summary() {
   return `<strong>${view} · ${count}개 · ${money(cost)}</strong><span class="sub">전체 효율 ${cost ? pct(total / cost) : "—"}　${view === "전체" ? "모집 " + fmt(pulls) + "회" : view + " " + (cost ? pct(focus / cost) : "—")}</span>`;
 }
 function render() {
-  renderList({ d, view, only, rows, calc, num, hidden, origin, warning });
+  renderList({ d, view, only, rows, calc, num, origin, warning });
   $("#total").innerHTML = summary();
 }
 $("#collections").onclick = (e) => {
