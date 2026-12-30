@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>재화 가치 기준 · 니케 패키지 효율 계산기</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div>
+      <strong><i>///</i> NIKKE <b>PACKAGE</b></strong
+      ><a href="./">← 계산기</a>
+    </div>
+  </header>
+  <main class="guide">
+    <section>
+      <small>VALUATION GUIDE</small>
+      <h1>재화 가치 기준</h1>
+      <p id="info">운영 시트 첫 탭의 기준값을 불러오는 중…</p>
+    </section>
+    <div class="box">
+      <h2>효율을 어떻게 계산하나요?</h2>
+      <p>
+        재화마다 무료쥬얼 몇 개와 같은 가치인지 정한 뒤 수량을 곱합니다. 합계에
+        쥬얼당 원화(E6)를 곱하고 패키지 가격으로 나누면 전체 효율입니다. 목적별
+        탭은 그 목적에 해당하는 가치만 분자에 넣습니다.
+      </p>
+      <div id="example"></div>
+      <p>
+        기본값은 일반티켓 150쥬얼, 고급티켓 300쥬얼입니다. 실제 모집 횟수는 두
+        티켓 모두 장당 1회이고, 쥬얼은 300개당 1회입니다. 픽업은 일반티켓을
+        제외합니다.
+      </p>
+      <p>
+        시트에 직접 입력된 단가는 원 작성자의 평가입니다. 각 숫자를 선택한
+        이유가 따로 적혀 있지 않은 경우에는 산출 근거를 추정하지 않았습니다. 0은
+        효율에 더하지 않는다는 의미입니다.
+      </p>
+    </div>
+    <div class="actions">
+      <a href="#rates">기본 단가</a><a href="#base">전초기지</a
+      ><a href="#boxes">상자 계산</a><a href="#extra">참고 계산</a
+      ><a href="#backup">백업</a>
+    </div>
+    <form id="values">
+      <h2 id="rates">재화별 단가</h2>
+      <p>
+        내 단가를 바꾸면 아래 계산이 즉시 바뀝니다. 하단의 저장 버튼을 눌러
+        계산기에 적용하세요.
+      </p>
+      <div id="won"></div>
+      <input
+        type="search"
+        id="find"
+        placeholder="재화 이름 또는 셀 주소 검색"
+        aria-label="재화 검색"
+      />
+      <div class="entry headings">
+        <span>재화</span><span>시트 기본</span><span>내 단가</span
+        ><span>원화 환산</span>
+      </div>
+      <div id="inputs"></div>
+      <h2 id="base">전초기지와 택틱아카데미</h2>
+      <p>
+        레벨별 분당 기본 생산량에 (1 + 아카데미 효과율)과 60을 곱해 시간당
+        생산량을 구합니다. D15~D17의 1시간 가치를 이 생산량으로 나누면 단위당
+        가치가 됩니다. 크레디트와 배틀데이터셋은 1K(1,000개) 단위입니다.
+      </p>
+      <div id="level" class="box"></div>
+      <div id="production"></div>
+      <h2 id="boxes">상자 가치 계산</h2>
+      <p>
+        MAX는 선택지 중 가장 높은 가치를 사용합니다. 덧셈은 포함된 재화를 모두
+        합칩니다. 아래 셀 주소는 첫 탭의 기준입니다.
+      </p>
+      <div id="computed"></div>
+      <h2 id="extra">참고 계산</h2>
+      <div id="extras" class="box"></div>
+      <footer>
+        <div>
+          <button type="button" id="reset">기본값 채우기</button
+          ><button class="primary">저장하고 계산기 열기</button>
+        </div>
+      </footer>
+    </form>
+    <h2 id="backup">설정과 구매 계획 백업</h2>
+    <p>
+      현재 브라우저에 저장된 단가와 탭별 수량, 상자 선택을 파일로 옮길 수
+      있습니다.
+    </p>
+    <div class="actions">
+      <button id="download">파일 저장</button
+      ><button id="upload">불러오기</button
+      ><input hidden type="file" accept=".json" id="file" />
+    </div>
+  </main>
+  <script type="module" src="values.js"></script>
+</html>

@@ -1,21 +1,32 @@
-import { calculate, status } from "./docs/math.js";
+import { calculate, derive, defaults } from "./docs/math.js";
 import assert from "node:assert/strict";
-import catalog from "./docs/catalog.json" with { type: "json" };
-import cases from "./checks.json" with { type: "json" };
-const v = Object.fromEntries(catalog.resources.map((r) => [r.id, r.value]));
-for (const [id, view, expected, pulls] of cases) {
-  const result = calculate(
-    catalog.items.find((p) => p.id === id),
-    v,
-    5,
-    view,
+import d from "./docs/catalog.json" with { type: "json" };
+import checks from "./checks.json" with { type: "json" };
+const base = defaults(d),
+  v = derive(d, base);
+function near(a, b, k) {
+  assert(
+    Number.isFinite(a) && Math.abs(a - b) < 1e-7 * Math.max(1, b),
+    k + " " + a + " vs " + b,
   );
-  assert(Math.abs(result.rate - expected) < 1e-8, id + view);
-  if (pulls !== null) assert(Math.abs(result.pulls - pulls) < 1e-6);
 }
-const sample = { start: "2026-12-01", end: "2026-12-30" };
-const end = Date.parse("2026-12-30T05:00:00+09:00");
-assert.equal(status(sample, end - 1), "판매 중");
-assert.equal(status(sample, end), "판매 종료");
-assert.equal(status({}), "기간 미확인");
-console.log(cases.length, "verified");
+for (const [k, , , x] of d.auto) near(v[k], x, k);
+const all = Object.values(d.views).flat();
+assert.equal(new Set(all.map((p) => p.id)).size, all.length);
+assert.equal(checks.length, all.length);
+for (const [view, row, rate, total, pulls] of checks) {
+  const p = d.views[view].find((p) => p.row === row);
+  const c = calculate(p, v, d.slots, {}, view);
+  near(c.rate, rate, view + row);
+  near(c.total / p.price, total, view + row + " total");
+  if (pulls !== null) near(c.pulls, pulls, view + row + " pulls");
+}
+assert.equal(d.views.전체.length, 411);
+assert.equal(derive(d, { ...base, D25: 100 }).J29, 300);
+assert.equal(derive(d, { ...base, G14: 1, H14: 0 }).H22, 2160);
+const monthly = d.views.전체.find((p) => p.row === 281);
+assert.equal(
+  calculate(monthly, v, d.slots, { "월정액!D7": 1 }, "전체").rest,
+  1500,
+);
+console.log(checks.length, "verified");

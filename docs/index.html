@@ -8,7 +8,7 @@
   <header>
     <div>
       <strong><i>///</i> NIKKE <b>PACKAGE</b></strong
-      ><button id="settings">⚙　가치 설정</button>
+      ><a id="settings" href="values.html">재화 가치 기준 ↗</a>
     </div>
   </header>
   <main>
@@ -59,13 +59,18 @@
       <input
         id="search"
         type="search"
-        placeholder="상품명, 구성품 검색"
+        placeholder="상품·구성·행 검색"
         aria-label="검색"
       /><select id="sort" aria-label="정렬">
         <option>효율 높은 순</option>
         <option>가격 낮은 순</option>
-        <option>가격 높은 순</option></select
+        <option>가격 높은 순</option>
+        <option>시트 행 순</option></select
       ><button id="only">선택만 보기</button>
+    </div>
+    <div class="pair filter">
+      <label><input type="checkbox" id="hidden" />시트 숨김 포함</label
+      ><span class="sub">검색은 숨김 포함 · 탭별 계획 저장</span>
     </div>
     <div class="line caption">
       <span id="count"></span><span>가격</span><span id="metric"></span

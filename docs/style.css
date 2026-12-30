@@ -348,3 +348,169 @@ label input {
     margin-top: 15px;
   }
 }
+a {
+  color: var(--green);
+  text-decoration: none;
+  font-size: 14px;
+}
+a:hover {
+  text-decoration: underline;
+}
+.filter {
+  font-size: 13px;
+  margin: 0;
+}
+.filter label {
+  margin: 0;
+}
+.filter input {
+  width: auto;
+  accent-color: var(--green);
+}
+.name,
+.description {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.description {
+  margin: 16px 0;
+  line-height: 1.8;
+}
+.warn {
+  color: #ffc879;
+}
+code {
+  overflow-wrap: anywhere;
+  color: var(--dim);
+}
+details {
+  margin-top: 20px;
+}
+summary {
+  cursor: pointer;
+  color: var(--green);
+}
+.guide {
+  max-width: 800px;
+}
+.guide h2 {
+  margin: 38px 0 15px;
+}
+.guide .box h2 {
+  margin: 0;
+}
+.guide p {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #bccace;
+}
+.guide section {
+  padding-bottom: 14px;
+}
+.box {
+  padding: 19px;
+  background: #141d22;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0;
+}
+.box strong {
+  letter-spacing: 0;
+}
+.guide .actions a {
+  padding: 8px 12px;
+  background: #182b2d;
+  border-radius: 9px;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  align-items: center;
+  text-align: right;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.entry span:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.entry input {
+  text-align: right;
+}
+.entry[hidden] {
+  display: none;
+}
+.headings {
+  position: sticky;
+  top: 0;
+  background: #0c1115;
+  color: var(--dim);
+}
+#find {
+  width: 100%;
+  margin: 12px 0;
+}
+#example {
+  border-left: 3px solid var(--green);
+  padding: 3px 16px;
+  background: #142827;
+  margin: 16px 0;
+}
+#example b {
+  display: block;
+  margin-bottom: 8px;
+}
+@media (max-width: 740px) {
+  .entry {
+    font-size: 13px;
+    grid-template-columns: 1.5fr 0.75fr 1fr 0.95fr;
+    gap: 5px;
+  }
+  .entry input {
+    padding-inline: 4px;
+  }
+  .guide p {
+    font-size: 14px;
+  }
+  .box {
+    padding: 13px;
+  }
+  .box strong {
+    font-size: 15px;
+  }
+  .filter {
+    font-size: 12px;
+  }
+  .guide label {
+    font-size: 14px;
+  }
+  .filter label {
+    gap: 3px;
+  }
+  .guide .actions a {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .guide footer button {
+    padding: 10px;
+  }
+}
+dialog label select {
+  max-width: 58%;
+}
+dialog h2 {
+  overflow-wrap: anywhere;
+}
+#close {
+  flex-shrink: 0;
+}
+.guide section p {
+  word-break: keep-all;
+}
+.guide .entry input {
+  width: 100%;
+}
+.name {
+  min-width: 0;
+}
