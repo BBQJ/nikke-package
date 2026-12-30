@@ -1,0 +1,23 @@
+{
+  "schema": "nikke-web-1",
+  "batch": "20990101-demo",
+  "offers": [
+    {
+      "family": "demo-1",
+      "version": "v1",
+      "name": "검수 예시 Ⅰ",
+      "event": "가상 행사",
+      "type": "fixed",
+      "currency": "KRW",
+      "price": 30000,
+      "limit": 1,
+      "start": "2099-01-01",
+      "end": "2099-01-15",
+      "grants": [
+        { "resource_id": "free_jewel", "quantity": 1500 },
+        { "resource_id": "advanced_ticket", "quantity": 5 },
+        { "resource_id": "core_hour", "quantity": 180 }
+      ]
+    }
+  ]
+}

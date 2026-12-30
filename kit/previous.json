@@ -1,0 +1,358 @@
+[
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "first-xmas-1",
+    "version": "v1",
+    "name": "퍼스트 크리스마스 패키지 Ⅰ",
+    "event": "신규 니케 성장",
+    "price": 30000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 1500
+      },
+      {
+        "resource_id": "advanced_ticket",
+        "quantity": 5
+      },
+      {
+        "resource_id": "regular_ticket",
+        "quantity": 10
+      },
+      {
+        "resource_id": "core_hour",
+        "quantity": 180
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "first-xmas-2",
+    "version": "v1",
+    "name": "퍼스트 크리스마스 패키지 Ⅱ",
+    "event": "신규 니케 성장",
+    "price": 85000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 4200
+      },
+      {
+        "resource_id": "advanced_ticket",
+        "quantity": 10
+      },
+      {
+        "resource_id": "regular_ticket",
+        "quantity": 20
+      },
+      {
+        "resource_id": "custom_module",
+        "quantity": 5
+      },
+      {
+        "resource_id": "skill_choice",
+        "quantity": 100
+      },
+      {
+        "resource_id": "code_choice",
+        "quantity": 200
+      },
+      {
+        "resource_id": "beginner_kit",
+        "quantity": 80
+      },
+      {
+        "resource_id": "intermediate_kit",
+        "quantity": 20
+      },
+      {
+        "resource_id": "advanced_kit",
+        "quantity": 10
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "first-xmas-3",
+    "version": "v1",
+    "name": "퍼스트 크리스마스 패키지 Ⅲ",
+    "event": "신규 니케 성장",
+    "price": 149000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 8000
+      },
+      {
+        "resource_id": "advanced_ticket",
+        "quantity": 10
+      },
+      {
+        "resource_id": "regular_ticket",
+        "quantity": 20
+      },
+      {
+        "resource_id": "custom_module",
+        "quantity": 10
+      },
+      {
+        "resource_id": "burst_choice",
+        "quantity": 100
+      },
+      {
+        "resource_id": "code_choice",
+        "quantity": 400
+      },
+      {
+        "resource_id": "beginner_kit",
+        "quantity": 160
+      },
+      {
+        "resource_id": "intermediate_kit",
+        "quantity": 40
+      },
+      {
+        "resource_id": "advanced_kit",
+        "quantity": 20
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "basic-kit",
+    "version": "v1",
+    "name": "베이직 키트 세트",
+    "event": "신규 니케 성장",
+    "price": 15000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 720
+      },
+      {
+        "resource_id": "beginner_kit",
+        "quantity": 60
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "core-collection",
+    "version": "v1",
+    "name": "코어 더스트 컬렉션 세트",
+    "event": "신규 니케 성장",
+    "price": 30000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 1500
+      },
+      {
+        "resource_id": "core_hour",
+        "quantity": 60
+      },
+      {
+        "resource_id": "code_choice",
+        "quantity": 100
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "company-gift",
+    "version": "v1",
+    "name": "컴퍼니 기프트 세트",
+    "event": "신규 니케 성장",
+    "price": 45000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 2300
+      },
+      {
+        "resource_id": "elysion_vip",
+        "quantity": 10
+      },
+      {
+        "resource_id": "commander_pass",
+        "quantity": 10
+      },
+      {
+        "resource_id": "grow_set_hour",
+        "quantity": 24
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "masters-custom",
+    "version": "v1",
+    "name": "마스터스 커스텀 세트",
+    "event": "신규 니케 성장",
+    "price": 45000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 2300
+      },
+      {
+        "resource_id": "module_double_high_boost",
+        "quantity": 100
+      },
+      {
+        "resource_id": "custom_lock",
+        "quantity": 80
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "masters-module",
+    "version": "v1",
+    "name": "마스터스 모듈 세트",
+    "event": "신규 니케 성장",
+    "price": 45000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 2300
+      },
+      {
+        "resource_id": "credit_hour",
+        "quantity": 200
+      },
+      {
+        "resource_id": "custom_module",
+        "quantity": 3
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "advanced-module-plus",
+    "version": "v1",
+    "name": "어드밴스드 모듈+ 세트",
+    "event": "신규 니케 성장",
+    "price": 85000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 4200
+      },
+      {
+        "resource_id": "custom_module",
+        "quantity": 8
+      },
+      {
+        "resource_id": "module_double_high_boost",
+        "quantity": 50
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "backup-master",
+    "version": "v1",
+    "name": "백업 마스터 세트",
+    "event": "신규 니케 성장",
+    "price": 85000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 4200
+      },
+      {
+        "resource_id": "t9_box",
+        "quantity": 1
+      },
+      {
+        "resource_id": "collection_choice",
+        "quantity": 1
+      },
+      {
+        "resource_id": "supply_box_1",
+        "quantity": 120
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "select-grow-1",
+    "version": "v1",
+    "name": "셀렉팅 그로우 Ⅰ",
+    "event": "신규 니케 성장",
+    "price": 85000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 4200
+      },
+      {
+        "resource_id": "skill_choice",
+        "quantity": 120
+      },
+      {
+        "resource_id": "grow_set_hour",
+        "quantity": 40
+      }
+    ]
+  },
+  {
+    "batch": "shop-202612-9c511fc7",
+    "family": "select-grow-2",
+    "version": "v1",
+    "name": "셀렉팅 그로우 Ⅱ",
+    "event": "신규 니케 성장",
+    "price": 149000,
+    "limit": 1,
+    "start": null,
+    "end": null,
+    "grants": [
+      {
+        "resource_id": "free_jewel",
+        "quantity": 8000
+      },
+      {
+        "resource_id": "burst_choice",
+        "quantity": 120
+      },
+      {
+        "resource_id": "grow_set_hour",
+        "quantity": 40
+      }
+    ]
+  }
+]

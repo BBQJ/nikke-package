@@ -2,7 +2,16 @@
 
 [계산기](https://bbqj.github.io/nikke-package/) · [재화 가치 기준](https://bbqj.github.io/nikke-package/values.html)
 
-2026-12-30 운영 시트 내보내기를 기준으로 만든 비공식 팬 도구입니다. 게임이나 운영 시트와 실시간 동기화하지 않습니다.
+2026-12-30 운영 시트 내보내기와 이후 웹 등록 이력을 사용하는 비공식 팬 도구입니다. 게임이나 운영 시트와 실시간 동기화하지 않습니다.
+
+## 신규 상품 등록
+
+[등록 페이지](https://bbqj.github.io/nikke-package/admin.html)에서 최신 키트를 받아 사진과 함께 ChatGPT에 전달하세요. 검수표를 승인한 뒤 받은 JSON을 등록 페이지에서 확인하세요. GitHub에 로그인하고 [updates에 업로드](https://github.com/BBQJ/nikke-package/upload/main/updates)한 뒤 main으로 커밋합니다. 사진과 ZIP은 공개 저장소에 올리지 마세요.
+
+- 하나의 회차는 하나의 새 JSON입니다. 고정 구성 원화 상품 1~20종과 재화 29종을 지원합니다. 회차·상품 ID·버전과 기간은 kit/START.md를 따릅니다.
+- Actions는 모든 회차를 다시 검증합니다. 실패 시 이전 배포가 유지됩니다. 실패한 커밋을 되돌리거나 문제 파일을 수정한 뒤 [실행 결과](https://github.com/BBQJ/nikke-package/actions/workflows/pages.yml)를 확인하세요. 이전 회차 파일을 새 상품으로 덮어쓰지 마세요.
+- 전체 탭은 웹 등록 회차를 최신 ID순으로 우선 노출합니다. 목적별 탭은 구성 재화로 분류하고 효율순으로 표시합니다. 한국 시간 시작일 00시 전과 종료일 당일 05시부터는 숨김·종료 포함으로 확인할 수 있습니다. 날짜가 없는 쪽의 제한은 적용하지 않습니다.
+- 새 키트는 배포할 때 자동 생성합니다. 관리자용 비밀값이나 스크린샷이 필요 없습니다. 등록은 저장소 쓰기 권한이 있는 사람만 확정할 수 있습니다.
 
 ## 상품 및 구매 계획
 
@@ -16,4 +25,4 @@
 
 Node.js 24에서 `node test.mjs`로 578건의 전체·목적 효율과 모집 횟수를 시트 내보내기 캐시와 비교합니다. 원본 B/C 구매 상태는 가져오지 않습니다. docs/catalog.json에는 단가, 레벨별 생산량, 선택지와 계산용 산술식이 있습니다. docs/math.js에서 허용된 연산만 수행합니다.
 
-로컬 미리보기는 `python -m http.server 8000 --bind 127.0.0.1 --directory docs`로 실행합니다. main의 docs 폴더를 GitHub Pages로 게시합니다.
+로컬 미리보기는 `node build.mjs` 실행 후 `python -m http.server 8000 --bind 127.0.0.1 --directory site`로 실행합니다. main의 변경을 GitHub Actions가 검증하고 site 폴더를 GitHub Pages로 게시합니다.

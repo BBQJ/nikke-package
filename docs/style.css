@@ -514,3 +514,34 @@ dialog h2 {
 .name {
   min-width: 0;
 }
+[hidden] {
+  display: none !important;
+}
+.guide a.primary {
+  display: inline-block;
+  background: var(--green);
+  padding: 10px 14px;
+  color: #082822;
+  border-radius: 9px;
+  font-weight: 700;
+}
+.guide input[type="file"] {
+  width: 100%;
+  white-space: normal;
+}
+#approve label {
+  justify-content: flex-start;
+}
+#approve input {
+  width: auto;
+  accent-color: var(--green);
+}
+#preview,
+#history,
+#message,
+.sub {
+  overflow-wrap: anywhere;
+}
+.guide p.warn {
+  color: #ffc879;
+}

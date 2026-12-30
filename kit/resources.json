@@ -1,0 +1,320 @@
+[
+  {
+    "resource_id": "free_jewel",
+    "official_name": "무료쥬얼",
+    "package_label": "무료쥬얼",
+    "aliases": [
+      "무료쥬얼",
+      "무료 쥬얼"
+    ],
+    "unit": "개",
+    "caution": "무료·유료 구분 필수. 혼합 또는 불명은 보류.",
+    "visual": "푸른 보석 · 무료 문구 필수",
+    "distinguish": "형태·표기와 상세 명칭 대조. 푸른 보석 · 무료 문구 필수"
+  },
+  {
+    "resource_id": "regular_ticket",
+    "official_name": "모집 티켓",
+    "package_label": "일반티켓",
+    "aliases": [
+      "일반 모집 티켓",
+      "모집 티켓"
+    ],
+    "unit": "개",
+    "caution": "일반·고급을 상세 설명으로 구분. 전용 티켓은 별도.",
+    "visual": "짙은 남색 인물 실루엣",
+    "distinguish": "형태·표기와 상세 명칭 대조. 짙은 남색 인물 실루엣"
+  },
+  {
+    "resource_id": "advanced_ticket",
+    "official_name": "고급 모집 티켓",
+    "package_label": "고급티켓",
+    "aliases": [
+      "고급 모집 티켓"
+    ],
+    "unit": "개",
+    "caution": "일반·고급을 상세 설명으로 구분. 전용 티켓은 별도.",
+    "visual": "흰 바탕의 하늘·보라 티켓",
+    "distinguish": "형태·표기와 상세 명칭 대조. 흰 바탕의 하늘·보라 티켓"
+  },
+  {
+    "resource_id": "credit_hour",
+    "official_name": "크레디트 케이스 1시간",
+    "package_label": "크레디트1시간",
+    "aliases": [
+      "크레디트 1시간 상자",
+      "크레디트 케이스 1시간"
+    ],
+    "unit": "1시간분",
+    "caution": "재화 종류와 1시간 표기를 함께 확인. 고정량·K·다른 시간 규격과 구분.",
+    "visual": "검정·금색 · 1시간 확인",
+    "distinguish": "형태·표기와 상세 명칭 대조. 검정·금색 · 1시간 확인"
+  },
+  {
+    "resource_id": "battle_data_hour",
+    "official_name": null,
+    "package_label": "배틀데이터셋1시간",
+    "aliases": [
+      "배틀 데이터 1시간 상자"
+    ],
+    "unit": "1시간분",
+    "caution": "재화 종류와 1시간 표기를 함께 확인. 고정량·K·다른 시간 규격과 구분."
+  },
+  {
+    "resource_id": "core_hour",
+    "official_name": null,
+    "package_label": "코어더스트1시간",
+    "aliases": [
+      "코어더스트1시간",
+      "코어 더스트 1시간 상자",
+      "코더 1시간"
+    ],
+    "unit": "1시간분",
+    "caution": "재화 종류와 1시간 표기를 함께 확인. 고정량·K·다른 시간 규격과 구분."
+  },
+  {
+    "resource_id": "module_boost",
+    "official_name": null,
+    "package_label": "모듈부스트",
+    "aliases": [],
+    "unit": "개",
+    "caution": "부스트·하이부스트·더블하이부스트·커스텀모듈을 구분."
+  },
+  {
+    "resource_id": "module_high_boost",
+    "official_name": null,
+    "package_label": "모듈하이부스트",
+    "aliases": [],
+    "unit": "개",
+    "caution": "부스트·하이부스트·더블하이부스트·커스텀모듈을 구분."
+  },
+  {
+    "resource_id": "module_double_high_boost",
+    "official_name": "모듈 더블 하이 부스트",
+    "package_label": "모듈더블하이부스트",
+    "aliases": [
+      "모듈 더블 하이 부스트"
+    ],
+    "unit": "개",
+    "caution": "부스트·하이부스트·더블하이부스트·커스텀모듈을 구분.",
+    "visual": "검은 회로 · 등급 확인",
+    "distinguish": "형태·표기와 상세 명칭 대조. 검은 회로 · 등급 확인"
+  },
+  {
+    "resource_id": "custom_module",
+    "official_name": "커스텀 모듈",
+    "package_label": "커스텀모듈",
+    "aliases": [
+      "커스텀 모듈"
+    ],
+    "unit": "개",
+    "caution": "부스트·하이부스트·더블하이부스트·커스텀모듈을 구분.",
+    "visual": "파란 결정 · 무료 표기 없음",
+    "distinguish": "형태·표기와 상세 명칭 대조. 파란 결정 · 무료 표기 없음"
+  },
+  {
+    "resource_id": "custom_lock",
+    "official_name": "커스텀 락 키",
+    "package_label": "커스텀락키",
+    "aliases": [
+      "커스텀 락 키"
+    ],
+    "unit": "개",
+    "caution": "부스트·하이부스트·더블하이부스트·커스텀모듈을 구분.",
+    "visual": "은색 열쇠",
+    "distinguish": "형태·표기와 상세 명칭 대조. 은색 열쇠"
+  },
+  {
+    "resource_id": "skill_1",
+    "official_name": null,
+    "package_label": "스킬Ⅰ",
+    "aliases": [],
+    "unit": "개",
+    "caution": "스킬·버스트·코드, Ⅰ·Ⅱ·Ⅲ, 상자와 낱개를 구분."
+  },
+  {
+    "resource_id": "skill_2",
+    "official_name": null,
+    "package_label": "스킬Ⅱ",
+    "aliases": [],
+    "unit": "개",
+    "caution": "스킬·버스트·코드, Ⅰ·Ⅱ·Ⅲ, 상자와 낱개를 구분."
+  },
+  {
+    "resource_id": "skill_3",
+    "official_name": null,
+    "package_label": "스킬Ⅲ",
+    "aliases": [],
+    "unit": "개",
+    "caution": "스킬·버스트·코드, Ⅰ·Ⅱ·Ⅲ, 상자와 낱개를 구분."
+  },
+  {
+    "resource_id": "burst_1",
+    "official_name": null,
+    "package_label": "버스트Ⅰ",
+    "aliases": [],
+    "unit": "개",
+    "caution": "스킬·버스트·코드, Ⅰ·Ⅱ·Ⅲ, 상자와 낱개를 구분."
+  },
+  {
+    "resource_id": "burst_2",
+    "official_name": null,
+    "package_label": "버스트Ⅱ",
+    "aliases": [],
+    "unit": "개",
+    "caution": "스킬·버스트·코드, Ⅰ·Ⅱ·Ⅲ, 상자와 낱개를 구분."
+  },
+  {
+    "resource_id": "burst_3",
+    "official_name": null,
+    "package_label": "버스트Ⅲ",
+    "aliases": [],
+    "unit": "개",
+    "caution": "스킬·버스트·코드, Ⅰ·Ⅱ·Ⅲ, 상자와 낱개를 구분."
+  },
+  {
+    "resource_id": "code_choice",
+    "official_name": "코드 매뉴얼 선택 상자",
+    "package_label": "코드매뉴얼선택상자",
+    "aliases": [
+      "코드 매뉴얼 선택 상자"
+    ],
+    "unit": "개",
+    "caution": "스킬·버스트·코드, Ⅰ·Ⅱ·Ⅲ, 상자와 낱개를 구분.",
+    "visual": "노랑 상자 · 사각 표식",
+    "distinguish": "형태·표기와 상세 명칭 대조. 노랑 상자 · 사각 표식"
+  },
+  {
+    "resource_id": "commander_pass",
+    "official_name": "지휘관 자유이용권",
+    "package_label": "지휘관 자유이용권",
+    "aliases": [
+      "지휘관 자유이용권"
+    ],
+    "unit": "개",
+    "caution": "세부 종류와 수량을 확인한다.",
+    "visual": "파스텔색 선물",
+    "distinguish": "형태·표기와 상세 명칭 대조. 파스텔색 선물"
+  },
+  {
+    "resource_id": "elysion_vip",
+    "official_name": "엘리시온 VIP 식사권",
+    "package_label": "엘리시온 VIP 식사권",
+    "aliases": [
+      "엘리시온 VIP 식사권"
+    ],
+    "unit": "개",
+    "caution": "세부 종류와 수량을 확인한다.",
+    "visual": "붉은 선물 · 기업명 확인",
+    "distinguish": "형태·표기와 상세 명칭 대조. 붉은 선물 · 기업명 확인"
+  },
+  {
+    "resource_id": "t9_box",
+    "official_name": "T9 장비 기업 선택 상자",
+    "package_label": "T9기업장비선택상자",
+    "aliases": [
+      "T9 장비 기업 선택 상자"
+    ],
+    "unit": "개",
+    "caution": "세부 종류와 수량을 확인한다.",
+    "visual": "검정 상자 · T9 등급 확인",
+    "distinguish": "형태·표기와 상세 명칭 대조. 검정 상자 · T9 등급 확인"
+  },
+  {
+    "resource_id": "beginner_kit",
+    "official_name": "초심자용 관리 키트",
+    "package_label": "초심자용관리키트",
+    "aliases": [
+      "초심자용 관리 키트"
+    ],
+    "unit": "개",
+    "caution": "세부 종류와 수량을 확인한다.",
+    "visual": "파랑 키트",
+    "distinguish": "형태·표기와 상세 명칭 대조. 파랑 키트"
+  },
+  {
+    "resource_id": "intermediate_kit",
+    "official_name": "중급자용 관리 키트",
+    "package_label": "중급자용관리키트",
+    "aliases": [
+      "중급자용 관리 키트"
+    ],
+    "unit": "개",
+    "caution": "세부 종류와 수량을 확인한다.",
+    "visual": "보라 키트",
+    "distinguish": "형태·표기와 상세 명칭 대조. 보라 키트"
+  },
+  {
+    "resource_id": "advanced_kit",
+    "official_name": "상급자용 관리 키트",
+    "package_label": "상급자용관리키트",
+    "aliases": [
+      "상급자용 관리 키트"
+    ],
+    "unit": "개",
+    "caution": "세부 종류와 수량을 확인한다.",
+    "visual": "빨강 키트",
+    "distinguish": "형태·표기와 상세 명칭 대조. 빨강 키트"
+  },
+  {
+    "resource_id": "collection_choice",
+    "official_name": "소장품 선택 박스",
+    "package_label": "소장품선택박스",
+    "aliases": [
+      "소장품 선택 박스"
+    ],
+    "unit": "개",
+    "caution": "세부 종류와 수량을 확인한다.",
+    "visual": "갈색 종이 상자",
+    "distinguish": "형태·표기와 상세 명칭 대조. 갈색 종이 상자"
+  },
+  {
+    "resource_id": "grow_set_hour",
+    "official_name": "그로우 세트 : 1H",
+    "package_label": "그로우세트1시간",
+    "aliases": [
+      "그로우 세트 : 1H"
+    ],
+    "unit": "1시간분",
+    "caution": "선택 조건과 확정 묶음을 구분. 내용물로 임의 분해하지 않는다.",
+    "visual": "붉은색과 흰색 · 전부 지급",
+    "distinguish": "형태·표기와 상세 명칭 대조. 붉은색과 흰색 · 전부 지급"
+  },
+  {
+    "resource_id": "supply_box_1",
+    "official_name": "중앙정부 보급 물자Ⅰ",
+    "package_label": "보급물자Ⅰ",
+    "aliases": [
+      "보급물자Ⅰ",
+      "중앙정부 보급 물자Ⅰ"
+    ],
+    "unit": "개",
+    "caution": "선택 조건과 확정 묶음을 구분. 내용물로 임의 분해하지 않는다.",
+    "visual": "흰색·파랑 · 하나 선택",
+    "distinguish": "형태·표기와 상세 명칭 대조. 흰색·파랑 · 하나 선택"
+  },
+  {
+    "resource_id": "skill_choice",
+    "official_name": "스킬 매뉴얼 선택 상자",
+    "package_label": "스킬선택상자",
+    "aliases": [
+      "스킬 매뉴얼 선택 상자"
+    ],
+    "unit": "개",
+    "caution": "선택 조건과 확정 묶음을 구분. 내용물로 임의 분해하지 않는다.",
+    "visual": "노랑 상자 · 원형 표식",
+    "distinguish": "형태·표기와 상세 명칭 대조. 노랑 상자 · 원형 표식"
+  },
+  {
+    "resource_id": "burst_choice",
+    "official_name": "버스트 매뉴얼 선택 상자",
+    "package_label": "버스트선택상자",
+    "aliases": [
+      "버스트 매뉴얼 선택 상자"
+    ],
+    "unit": "개",
+    "caution": "선택 조건과 확정 묶음을 구분. 내용물로 임의 분해하지 않는다.",
+    "visual": "노랑 상자 · 사선 표식",
+    "distinguish": "형태·표기와 상세 명칭 대조. 노랑 상자 · 사선 표식"
+  }
+]

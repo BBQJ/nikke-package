@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>신규 패키지 등록 · 니케 패키지 효율 계산기</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div>
+      <strong><i>///</i> NIKKE <b>PACKAGE</b></strong
+      ><a href="./">← 계산기</a>
+    </div>
+  </header>
+  <main class="guide">
+    <section>
+      <small>PACKAGE UPDATE</small>
+      <h1>신규 패키지 등록</h1>
+      <p id="info">등록 이력을 불러오는 중…</p>
+    </section>
+    <div class="box">
+      <h2>1　사진 검수</h2>
+      <p>
+        아래 ZIP을 ChatGPT에 첨부하고 안내 문구를 보내세요. 계정과 결제 정보를
+        가린 상점 목록, 상품 상세, 판매 기간 사진을 차례로 올리세요.
+      </p>
+      <div id="example">
+        <p id="prompt">
+          ZIP의 START.md를 읽고 내가 ‘업로드 끝’이라고 말할 때까지 기다려 줘.
+          사진을 전부 올리면 판매 이력과 대조해서 검수표와 질문을 먼저 보여 줘.
+          내가 최종 승인하면 웹 등록용 JSON 한 파일만 만들어 줘.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="primary" href="nikke-web-kit.zip" download
+          >최신 검수 키트 ZIP</a
+        ><button id="copy">안내 문구 복사</button>
+      </div>
+    </div>
+    <div class="box">
+      <h2>2　등록 미리보기</h2>
+      <p>
+        ChatGPT에서 승인한 JSON을 선택하세요. 이 단계에서는 파일을 브라우저
+        안에서만 읽습니다. 가격과 한도, 기간, 상자 수량, 중복 여부를 확인하세요.
+      </p>
+      <input
+        type="file"
+        id="file"
+        accept=".json,application/json"
+        aria-label="등록 JSON 선택"
+      />
+      <p id="message" role="status"></p>
+      <div id="preview"></div>
+    </div>
+    <div class="box">
+      <h2>3　GitHub에서 승인</h2>
+      <p>
+        저장소 쓰기 권한이 있는 계정으로 로그인하세요. 아래 버튼으로 열린 GitHub
+        화면에 방금 검수한 JSON 한 개만 올리고 <b>Commit changes</b>를 눌러
+        main에 반영하세요. 저장소에 파일이 공개됩니다.
+      </p>
+      <p>
+        사진, 개인 설정, 키트 ZIP은 올리지 마세요. 기존 파일 덮어쓰기가 표시되면
+        중단하세요.
+      </p>
+      <div id="approve" hidden>
+        <label
+          ><input type="checkbox" id="checked" />사진과 대조했고 이 회차의
+          등록을 승인합니다.</label
+        >
+        <a
+          class="primary"
+          id="publish"
+          hidden
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://github.com/BBQJ/nikke-package/upload/main/updates"
+          >GitHub 업로드 열기 ↗</a
+        >
+      </div>
+      <p>
+        검증을 통과하면 계산기와 다음 키트가 함께 갱신됩니다. 실패하면 마지막
+        성공 버전을 계속 제공합니다. 실패한 파일은 GitHub에서 수정하거나 해당
+        커밋을 되돌리세요.
+      </p>
+      <a
+        href="https://github.com/BBQJ/nikke-package/actions/workflows/pages.yml"
+        target="_blank"
+        rel="noopener"
+        >배포 결과 확인 ↗</a
+      >
+    </div>
+    <h2>등록 이력</h2>
+    <div id="history"></div>
+  </main>
+  <script type="module" src="admin.js"></script>
+</html>
