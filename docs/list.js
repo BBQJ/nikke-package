@@ -5,7 +5,6 @@ import {
   familyOf,
   christmas,
   contents,
-  groups,
   inGroup,
   visible,
   tier,
@@ -34,7 +33,8 @@ const chips = (items) =>
     )
     .join("");
 const compareSets = new Map();
-let group = "all";
+export let group = "all";
+let previousTabs;
 export function changeGroup(key) {
   group = key;
 }
@@ -130,6 +130,8 @@ export function compare(view, d, calc, open, render, quick = false) {
   };
 }
 export function renderList({
+  tabs,
+  now,
   d,
   view,
   only,
@@ -142,8 +144,10 @@ export function renderList({
   if (!compareSets.has(view)) compareSets.set(view, new Set());
   const picks = compareSets.get(view);
   const filter = $("#collections");
-  if (!filter.children.length) {
-    filter.innerHTML = groups(d)
+  const signature = JSON.stringify(tabs);
+  if (previousTabs !== signature) {
+    previousTabs = signature;
+    filter.innerHTML = tabs
       .map(
         ([k, name]) =>
           `<button data-group="${k}">${k === christmas ? '<span aria-hidden="true">❄</span> ' : ""}${text(name)}</button>`,
@@ -169,7 +173,7 @@ export function renderList({
           view +
           " 효율";
   const includeHidden = $("#hidden").checked;
-  const now = Date.now();
+
   const eligible = (p, k) =>
     visible(p, includeHidden, now) && inGroup(p, k, group);
   $("#tabs").innerHTML = Object.entries(d.views)
@@ -243,7 +247,7 @@ export function renderList({
         const diff = warning(p);
         const status = [
           p.hidden ? "시트 숨김" : "",
-          p.batch ? origin(p).split(" · ").at(-1) : "",
+          p.batch || p.end ? origin(p).split(" · ").at(-1) : "",
           diff ? `⚠ 일반티켓 ${diff.gap}장 차이` : "",
           view === "뽑기" && p.name === "미션 패스"
             ? p.fromMain

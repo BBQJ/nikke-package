@@ -83,3 +83,33 @@ const next = inspect({
 });
 assert.notEqual(next[0].rows.전체.id, plan[0].rows.전체.id);
 console.log("등록, 12종 회귀, 29종 재화, 날짜, 중복 및 재판매 검증 통과");
+
+import { groups, initialGroup } from "./docs/collections.js";
+assert.throws(() => inspect({ ...resale, tabName: "  " }), /탭 이름/);
+assert.throws(() => inspect({ ...resale, tabName: "이름\n오류" }), /탭 이름/);
+const overlap = {
+  ...resale,
+  batch: "20990110-test",
+  tabName: "두 번째 세트",
+  offers: [{ ...item, start: "2099-01-10", end: "2099-01-21" }],
+};
+applyBatch(d, inspect(overlap));
+const active = (time, all = false) =>
+  groups(d, all, time).filter(([id]) => id.startsWith("2099"));
+assert.deepEqual(active(end - 1), [
+  [overlap.batch, overlap.tabName],
+  [b.batch, b.tabName],
+]);
+assert.equal(initialGroup(d, null, end - 1), overlap.batch);
+assert.deepEqual(active(end), [[overlap.batch, overlap.tabName]]);
+assert.equal(active(end, true).length, 2);
+assert.equal(active(0).length, 0);
+const { tabName, ...old } = overlap;
+assert.equal(
+  inspect({
+    ...old,
+    batch: "20990210-test",
+    offers: [{ ...item, start: "2099-02-10", end: null }],
+  })[0].rows.전체.tabName,
+  item.event,
+);

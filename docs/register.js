@@ -66,8 +66,12 @@ export function parseFile(raw, file) {
     throw Error("JSON 문법을 확인하세요.");
   }
   check(
-    fields(b, "schema batch offers") && b.schema === "nikke-web-1",
+    (fields(b, "schema batch offers") || fields(b,"schema batch tabName offers")) && b.schema === "nikke-web-1",
     "웹 키트 형식(schema, batch, offers)을 확인하세요.",
+  );
+  check(
+    b.tabName === undefined || (label(b.tabName) && !b.tabName.includes("\n")),
+    "탭 이름은 줄바꿈 없이 1~120자로 입력하세요.",
   );
   check(
     id(b.batch) &&
@@ -114,6 +118,7 @@ function makeRow(d, p, view, focus) {
     family: p.family,
     version: p.version,
     event: p.event,
+    tabName: p.tabName ?? p.event,
     name: p.name,
     price: p.price,
     limit: p.limit,
@@ -147,7 +152,7 @@ export function preview(d, raw, file) {
       item,
       "family version name event type currency price limit start end grants",
     ), "필드가 누락되었거나 추가되었습니다. 키트 예시와 대조하세요.");
-    const p = { ...item, batch: b.batch };
+    const p = { ...item, batch: b.batch, ...(b.tabName ? {tabName:b.tabName}: {}) };
     require(id(p.family) &&
       typeof p.version === "string" &&
       /^v[1-9]\d{0,4}$/.test(p.version), "family 또는 version을 확인하세요.");

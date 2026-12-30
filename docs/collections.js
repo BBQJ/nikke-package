@@ -66,6 +66,20 @@ const linked = {
 };
 
 export const christmas = "shop-202612-9c511fc7";
+// 관리자가 확인한 판매 종료일. 원본 시트의 숨김 여부와 별도로 처리한다.
+export const christmasEnd = "2026-12-31";
+export function applyLegacyPeriod(d) {
+  for (const [view, rows] of Object.entries(d.views)) {
+    for (const p of rows)
+      if (batchOf(p, view) === christmas) p.end = christmasEnd;
+  }
+  for (const p of d.history ?? [])
+    if (p.batch === christmas) {
+      p.end = christmasEnd;
+      p.tabName = "크리스마스 패키지";
+    }
+  return d;
+}
 export const familyOf = (p, view) =>
   p.fromMain ? null : (p.family ?? linked[view][p.row]);
 export const batchOf = (p, view) =>
@@ -79,23 +93,25 @@ const recurring = {
   팝업: /^\(팝업\)/,
   패스: /패스|PASS/i,
 };
-export function groups(d) {
+export function groups(d, includeHidden = false, now = Date.now()) {
+  const available = new Set();
   const batches = new Map();
   for (const p of d.views.전체) {
     if (!p.batch) continue;
     if (!batches.has(p.batch)) batches.set(p.batch, new Set());
-    batches.get(p.batch).add(p.event);
+    batches.get(p.batch).add(p.tabName ?? p.event);
+    if (visible(p, includeHidden, now)) available.add(p.batch);
   }
   const events = [...batches]
+    .filter(([id]) => available.has(id))
     .sort(([a], [b]) => b.localeCompare(a))
-    .map(([id, set]) => [
-      id,
-      [...set][0] + (set.size > 1 ? " 외" : "") + " · " + id.slice(2, 8),
-    ]);
+    .map(([id, set]) => [id, [...set][0] + (set.size > 1 ? " 외" : "")]);
   return [
     ["all", "전체보기"],
     ...events,
-    [christmas, "크리스마스 패키지"],
+    ...(includeHidden || visible({ end: christmasEnd }, false, now)
+      ? [[christmas, "크리스마스 패키지"]]
+      : []),
     ...Object.keys(recurring).map((k) => [k, k]),
   ];
 }
@@ -131,25 +147,23 @@ export function contents(d, p, view) {
 export function visible(p, includeHidden, now = Date.now()) {
   if (includeHidden) return true;
   if (p.hidden) return false;
-  return !p.batch || !["판매 예정", "판매 종료"].includes(period(p, now));
+  return !["판매 예정", "판매 종료"].includes(period(p, now));
 }
 export function tier(rate) {
   return rate >= 1 ? "excellent" : rate >= 0.8 ? "high" : "normal";
 }
 
-// 크리스마스 회차에는 판매일 정보가 없어 첫 웹 회차가 시작되기 전까지 기본으로 둔다.
 export function initialGroup(d, requested, now = Date.now()) {
-  if (requested === "christmas") return christmas;
-  if (groups(d).some(([id]) => id === requested)) return requested;
-  let current = null,
-    started = false;
+  if (requested === "christmas") requested = christmas;
+  if (groups(d, false, now).some(([id]) => id === requested)) return requested;
+  let current = null;
   for (const p of d.views.전체) {
     if (!p.batch) continue;
     const date =
       p.start ??
       [p.batch.slice(0, 4), p.batch.slice(4, 6), p.batch.slice(6, 8)].join("-");
     if (now < Date.parse(date + "T00:00:00+09:00")) continue;
-    started = true;
+
     if (!visible(p, false, now)) continue;
     if (
       !current ||
@@ -158,7 +172,10 @@ export function initialGroup(d, requested, now = Date.now()) {
     )
       current = { date, batch: p.batch };
   }
-  return current?.batch ?? (started ? "all" : christmas);
+  return (
+    current?.batch ??
+    (visible({ end: christmasEnd }, false, now) ? christmas : "all")
+  );
 }
 
 // 검수된 회차만 탭 사이에서 공유한다. 레거시 행은 동명 상품과 구별한다.

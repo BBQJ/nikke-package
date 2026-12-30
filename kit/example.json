@@ -1,6 +1,7 @@
 {
   "schema": "nikke-web-1",
   "batch": "20990101-demo",
+  "tabName": "가상 패키지",
   "offers": [
     {
       "family": "demo-1",

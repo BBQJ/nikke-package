@@ -24,7 +24,16 @@ $("#info").textContent =
   "회차 · 원화 고정 구성 전용";
 for (const [id, items] of [...history].reverse()) {
   const el = add($("#history"), "details", "");
-  add(el, "summary", id + " · " + items.length + "종");
+  add(
+    el,
+    "summary",
+    (items[0].tabName ?? items[0].event) +
+      " · " +
+      id +
+      " · " +
+      items.length +
+      "종",
+  );
   for (const p of items)
     add(
       el,
@@ -85,6 +94,12 @@ $("#file").onchange = async (e) => {
     const raw = await file.text();
     if (token !== seq) return;
     const plan = preview(d, raw, file.name);
+    const names = new Set(plan.map(({ rows }) => rows.전체.tabName));
+    add(
+      $("#preview"),
+      "h3",
+      "표시될 탭 · " + [...names][0] + (names.size > 1 ? " 외" : ""),
+    );
     for (const { offer: p, rows, note, related } of plan) {
       const card = add($("#preview"), "div", "");
       card.className = "box";
@@ -195,7 +210,13 @@ async function monitor(id, token, current = ++watch) {
     if (!offers.length) continue;
     if (
       JSON.stringify(offers) !==
-      JSON.stringify(batch.offers.map((p) => ({ ...p, batch: batch.batch })))
+      JSON.stringify(
+        batch.offers.map((p) => ({
+          ...p,
+          batch: batch.batch,
+          ...(batch.tabName ? { tabName: batch.tabName } : {}),
+        })),
+      )
     )
       throw Error("같은 회차에 다른 상품이 있습니다. 등록 이력을 확인하세요.");
     result.textContent =

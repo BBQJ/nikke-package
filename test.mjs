@@ -102,7 +102,7 @@ for (const item of [
 }
 assert(visible({ batch: "b", end: "2026-12-30" }, false, now - 1));
 assert(visible({ hidden: false }, false));
-import { initialGroup } from "./docs/collections.js";
+import { initialGroup, groups, applyLegacyPeriod } from "./docs/collections.js";
 assert.equal(initialGroup(d, null, now), christmas);
 assert.equal(initialGroup(d, "all", now), "all");
 assert.equal(initialGroup(d, "주간", now), "주간");
@@ -119,10 +119,10 @@ const groupAt = (date, requested = null) =>
     requested,
     Date.parse(date + "+09:00"),
   );
-assert.equal(groupAt("2026-12-31T23:59:59"), christmas);
+assert.equal(groupAt("2026-12-31T23:59:59"), "all");
 assert.equal(groupAt("2027-01-01T00:00:00"), "20270101-a");
 assert.equal(groupAt("2027-01-04T00:00:00"), "20270104-b");
-assert.equal(groupAt("2027-01-04T00:00:00", "christmas"), christmas);
+assert.equal(groupAt("2027-01-04T00:00:00", "christmas"), "20270104-b");
 assert.equal(groupAt("2027-01-08T05:00:00"), "20270101-a");
 assert.equal(groupAt("2027-01-10T05:00:00"), "all");
 import { purchaseKey } from "./docs/collections.js";
@@ -139,7 +139,7 @@ assert.notEqual(
   purchaseKey({ batch: "20270102-shop", family: "pass" }, "전체"),
 );
 import { supplement } from "./docs/purpose.js";
-const expanded = supplement(structuredClone(d));
+const expanded = supplement(applyLegacyPeriod(structuredClone(d)));
 const supplemented = Object.values(expanded.views).flat();
 assert.equal(new Set(supplemented.map((p) => p.id)).size, supplemented.length);
 const counts = {
@@ -185,7 +185,7 @@ for (const [group, expected] of Object.entries(counts)) {
     assert.deepEqual(
       Object.entries(expanded.views).map(
         ([tab, rows]) =>
-          rows.filter((p) => visible(p, hidden) && inGroup(p, tab, group))
+          rows.filter((p) => visible(p, hidden, now) && inGroup(p, tab, group))
             .length,
       ),
       expected[+hidden],
@@ -240,4 +240,15 @@ for (const key of ["전체", "뽑기"]) {
   assert.equal(passes.length, 2);
   assert.equal(passes.find((p) => p.desc.includes("SSR몰드")).hidden, true);
   assert.equal(passes.find((p) => p.desc.includes("하이퀄리티")).hidden, false);
+}
+
+const ended = Date.parse("2026-12-31T05:00:00+09:00");
+assert.equal(initialGroup(expanded, null, ended), "all");
+assert(!groups(expanded, false, ended).some(([id]) => id === christmas));
+assert(groups(expanded, true, ended).some(([id]) => id === christmas));
+for (const [view, rows] of Object.entries(expanded.views)) {
+  for (const p of rows.filter((p) => inGroup(p, view, christmas))) {
+    assert(!visible(p, false, ended));
+    assert(visible(p, true, ended));
+  }
 }

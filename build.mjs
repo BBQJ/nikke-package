@@ -1,3 +1,4 @@
+import { applyLegacyPeriod } from "./docs/collections.js";
 import {
   readFileSync,
   writeFileSync,
@@ -15,6 +16,7 @@ d.labels = Object.fromEntries(
   read("kit/resources.json").map((r) => [r.resource_id, r.package_label]),
 );
 d.history = read("kit/previous.json");
+applyLegacyPeriod(d);
 const index = d.views.전체.map(({ row, name, price, desc, hidden }) => ({
   row,
   name,

@@ -1,11 +1,12 @@
 import { ticketDifference } from "./purpose.js";
-import { christmas, initialGroup, purchaseKey } from "./collections.js";
+import { christmas, groups, initialGroup, purchaseKey } from "./collections.js";
 import {
   renderList,
   compare,
   forgetComparison,
   toggleCompare,
   changeGroup,
+  group,
 } from "./list.js";
 import { period } from "./register.js";
 import { calculate } from "./math.js";
@@ -15,7 +16,15 @@ const pct = (x) => fmt(x * 100) + "%",
   form = $("#form"),
   v = values();
 const url = new URL(location.href);
-changeGroup(initialGroup(d, url.searchParams.get("group")));
+const requested = url.searchParams.get("group");
+const first = initialGroup(d, requested);
+if (
+  requested &&
+  requested !== first &&
+  !(requested === "christmas" && first === christmas)
+)
+  selectGroup(first);
+else changeGroup(first);
 let view = "전체",
   only = false;
 const rows = () => d.views[view],
@@ -71,7 +80,10 @@ function showCompleted() {
 const origin = (p) =>
   p.batch
     ? p.batch + " · " + period(p)
-    : (p.fromMain ? "종합 " : "") + p.row + "행";
+    : (p.fromMain ? "종합 " : "") +
+      p.row +
+      "행" +
+      (p.end ? " · " + period(p) : "");
 const warning = (p) => ticketDifference(p, view);
 function summary() {
   let count = 0,
@@ -91,7 +103,20 @@ function summary() {
   return `<strong>${view} · ${count}개 · ${money(cost)}</strong><span class="sub">전체 효율 ${cost ? pct(total / cost) : "—"}　${view === "전체" ? "모집 " + fmt(pulls) + "회" : view + " " + (cost ? pct(focus / cost) : "—")}</span>`;
 }
 function render() {
-  renderList({ d, view, only, rows, calc, num, origin, warning });
+  const now = Date.now(),
+    tabs = groups(d, $("#hidden").checked, now);
+  const expired = !tabs.some(([id]) => id === group);
+  if (expired) {
+    selectGroup(initialGroup(d, null, now));
+    view = "전체";
+    only = false;
+  }
+  renderList({ tabs, now, d, view, only, rows, calc, num, origin, warning });
+  if (expired)
+    $("#collections [aria-pressed=true]").scrollIntoView({
+      block: "nearest",
+      inline: "nearest",
+    });
   $("#total").innerHTML = summary();
 }
 function selectGroup(key) {
@@ -289,11 +314,11 @@ render();
 const active = $("#collections [aria-pressed=true]");
 if (active.offsetLeft + active.offsetWidth > $("#collections").clientWidth)
   active.scrollIntoView({ block: "nearest", inline: "center" });
-if (d.views.전체.some((p) => p.batch)) {
+if (d.views.전체.some((p) => p.batch || p.end)) {
   let last = "";
   setInterval(() => {
     const now = d.views.전체
-      .filter((p) => p.batch)
+      .filter((p) => p.batch || p.end)
       .map((p) => period(p))
       .join();
     if (now !== last) {
