@@ -3,6 +3,16 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      operation:
+        description: 작업
+        type: choice
+        options: [rebuild, validate, publish]
+        default: rebuild
+      package_json:
+        description: 검수 완료한 패키지 JSON
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -10,11 +20,19 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: >-
+      github.repository == 'BBQJ/nikke-package' &&
+      github.ref == 'refs/heads/main' &&
+      github.actor_id == '165973951' &&
+      github.triggering_actor == 'BBQJ'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          ref: main
+          persist-credentials: ${{ github.event_name == 'workflow_dispatch' && inputs.operation != 'rebuild' }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -22,14 +40,18 @@ jobs:
         run: |
           node test.mjs
           node registration.test.mjs
-      - name: 신규 상품 검증 및 검수 키트 생성
-        run: node build.mjs
+          node build.mjs
+          node publish.test.mjs
+      - name: 관리자 검증 및 회차 등록
+        if: github.event_name == 'workflow_dispatch' && inputs.operation != 'rebuild'
+        run: node publish.mjs
       - uses: actions/upload-pages-artifact@v4
+        if: inputs.operation != 'validate'
         with:
           path: site
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && inputs.operation != 'validate'
     runs-on: ubuntu-latest
     permissions:
       contents: read

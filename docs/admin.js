@@ -46,13 +46,29 @@ $("#copy").onclick = async () => {
     $("#copy").textContent = "위 문구를 직접 복사하세요";
   }
 };
-$("#checked").onchange = (e) => ($("#publish").hidden = !e.target.checked);
+let batch;
+const key = $("#key"),
+  publish = $("#publish"),
+  checked = $("#checked"),
+  result = $("#result");
+const refresh = () => {
+  publish.disabled = !checked.checked || !key.value.trim() || !batch;
+};
+key.oninput = checked.onchange = refresh;
+window.addEventListener("pagehide", () => {
+  key.value = "";
+  refresh();
+});
 let seq = 0;
 $("#file").onchange = async (e) => {
   const token = ++seq;
   $("#preview").replaceChildren();
   $("#checked").checked = false;
-  $("#approve").hidden = $("#publish").hidden = true;
+  batch = null;
+  key.value = "";
+  refresh();
+  $("#approve").hidden = true;
+  result.textContent = "";
   $("#message").textContent = "";
   const file = e.target.files[0];
   if (!file) return;
@@ -100,9 +116,143 @@ $("#file").onchange = async (e) => {
     $("#message").textContent =
       file.name + " · " + plan.length + "종 검사 통과";
     $("#message").className = "";
+    batch = JSON.parse(raw);
     $("#approve").hidden = false;
   } catch (err) {
     $("#message").textContent = err.message;
     $("#message").className = "warn";
+  }
+};
+const repo = "/repos/BBQJ/nikke-package";
+async function github(path, token, body) {
+  const r = await fetch("https://api.github.com" + path, {
+    cache: "no-store",
+    credentials: "omit",
+    redirect: "error",
+    signal: AbortSignal.timeout(20000),
+    headers: {
+      "X-GitHub-Api-Version": "2026-03-10",
+      Authorization: "Bearer " + token,
+      ...(body ? { "Content-Type": "application/json" } : {}),
+    },
+    ...(body ? { method: "POST", body: JSON.stringify(body) } : {}),
+  });
+  if (!r.ok)
+    throw Error(
+      r.status === 401
+        ? "토큰이 유효하지 않거나 만료됐습니다."
+        : "GitHub 요청 거절 (" +
+            r.status +
+            "). 저장소 선택과 Actions 쓰기 권한을 확인하세요.",
+    );
+  return r.status === 204 ? {} : r.json();
+}
+async function monitor(id, token) {
+  if (id)
+    $("#run").href = "https://github.com/BBQJ/nikke-package/actions/runs/" + id;
+  let deployed = false;
+  for (let i = 0; i < 60; i++) {
+    await new Promise((r) => setTimeout(r, 5000));
+    if (id && !deployed) {
+      const run = await github(repo + "/actions/runs/" + id, token);
+      if (run.status !== "completed") {
+        result.textContent =
+          run.status === "queued"
+            ? "배포 대기 중…"
+            : "등록 요청 처리 중 · 상품 검사 및 사이트 배포";
+        continue;
+      }
+      if (run.conclusion !== "success")
+        throw Error(
+          "배포 미완료 · " +
+            run.conclusion +
+            " · 실행 결과와 저장소의 등록 이력을 먼저 확인하세요.",
+        );
+      deployed = true;
+      result.textContent = "배포 성공 · 공개 사이트 반영 확인 중…";
+    }
+    const response = await fetch("kit/history.json?check=" + Date.now(), {
+      cache: "no-store",
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!response.ok) continue;
+    const offers = (await response.json()).filter(
+      (p) => p.batch === batch.batch,
+    );
+    if (!offers.length) continue;
+    if (
+      JSON.stringify(offers) !==
+      JSON.stringify(batch.offers.map((p) => ({ ...p, batch: batch.batch })))
+    )
+      throw Error("같은 회차에 다른 상품이 있습니다. 등록 이력을 확인하세요.");
+    result.textContent =
+      batch.batch +
+      " · " +
+      offers.length +
+      "종 등록 완료. 계산기와 검수 키트에 반영됐습니다.";
+    $("#open").href = "./?group=" + encodeURIComponent(batch.batch);
+    $("#open").hidden = false;
+    $("#approve").hidden = true;
+    $("#info").textContent =
+      "새 회차가 등록됐습니다. 새로고침하면 아래 이력과 상품 수가 갱신됩니다.";
+    return;
+  }
+  throw Error(
+    "반영 확인이 지연되고 있습니다. 다시 등록하기 전에 배포 결과를 확인하세요.",
+  );
+}
+publish.onclick = async () => {
+  if (publish.disabled || !batch) return;
+  const token = key.value.trim();
+  key.value = "";
+  publish.disabled =
+    key.disabled =
+    checked.disabled =
+    $("#file").disabled =
+      true;
+  result.className = "";
+  result.textContent = "관리자 권한 확인 중…";
+  let sent = false;
+  try {
+    if (!/^github_pat_[A-Za-z0-9_]+$/.test(token))
+      throw Error("전용 fine-grained 토큰을 입력하세요.");
+    const user = await github("/user", token);
+    if (
+      user.id !== 165973951 ||
+      !(await github(repo, token)).permissions?.admin
+    )
+      throw Error("BBQJ 관리자 계정만 등록할 수 있습니다.");
+    const raw = JSON.stringify(batch);
+    if (new TextEncoder().encode(raw).length > 64000)
+      throw Error("전송 한도를 초과했습니다. 상품을 회차별로 나눠 주세요.");
+    result.textContent = "등록 요청 전송 중…";
+    sent = true;
+    const { workflow_run_id: id } = await github(
+      repo + "/actions/workflows/pages.yml/dispatches",
+      token,
+      { ref: "main", inputs: { operation: "publish", package_json: raw } },
+    );
+    result.textContent = "등록 요청 접수 · 자동 배포 대기 중…";
+    await monitor(id, token);
+  } catch (err) {
+    result.className = "warn";
+    result.textContent =
+      err.constructor === Error
+        ? err.message
+        : sent
+          ? "통신이 중단됐습니다. 중복 요청 전에 배포 결과를 확인하세요."
+          : "인증 서버 연결을 확인하세요.";
+    if (
+      !sent ||
+      err.message.startsWith("GitHub 요청 거절") ||
+      err.message.startsWith("토큰이 유효")
+    ) {
+      checked.checked =
+        key.disabled =
+        checked.disabled =
+        $("#file").disabled =
+          false;
+      refresh();
+    }
   }
 };
