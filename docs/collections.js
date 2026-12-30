@@ -135,3 +135,27 @@ export function visible(p, includeHidden, now = Date.now()) {
 export function tier(rate) {
   return rate >= 1 ? "excellent" : rate >= 0.8 ? "high" : "normal";
 }
+
+// 크리스마스 회차에는 판매일 정보가 없어 첫 웹 회차가 시작되기 전까지 기본으로 둔다.
+export function initialGroup(d, requested, now = Date.now()) {
+  if (requested === "christmas") return christmas;
+  if (groups(d).some(([id]) => id === requested)) return requested;
+  let current = null,
+    started = false;
+  for (const p of d.views.전체) {
+    if (!p.batch) continue;
+    const date =
+      p.start ??
+      [p.batch.slice(0, 4), p.batch.slice(4, 6), p.batch.slice(6, 8)].join("-");
+    if (now < Date.parse(date + "T00:00:00+09:00")) continue;
+    started = true;
+    if (!visible(p, false, now)) continue;
+    if (
+      !current ||
+      date > current.date ||
+      (date === current.date && p.batch > current.batch)
+    )
+      current = { date, batch: p.batch };
+  }
+  return current?.batch ?? (started ? "all" : christmas);
+}

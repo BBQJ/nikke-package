@@ -9,6 +9,8 @@ import {
   tier,
 } from "./collections.js";
 import { text, fmt, money, $ } from "./store.js";
+const sign = (plus) =>
+  `<svg class="sign" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14${plus ? "M8 2V14" : ""}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const clean = (s) => s.toLowerCase().replace(/\s/g, "");
 const percent = (x) => fmt(x * 100) + "%";
 const tone = (s) =>
@@ -164,6 +166,9 @@ export function renderList({
   $("#compare").disabled = !picks.size;
   const query = clean($("#search").value);
   const order = $("#sort").selectedIndex;
+  const minimum = Number(
+    $("#thresholds [aria-pressed=true]")?.dataset.min ?? 0,
+  );
   const includeHidden = $("#hidden").checked;
   const now = Date.now();
   const list = rows()
@@ -174,6 +179,7 @@ export function renderList({
         (!only || num(p)),
     )
     .map((p) => ({ p, items: contents(d, p, view), ...calc(p) }))
+    .filter(({ rate }) => !minimum || rate >= minimum)
     .filter(
       ({ p, items }) =>
         !query ||
@@ -204,6 +210,7 @@ export function renderList({
     group !== christmas ||
     !["전체", "픽업", "뽑기"].includes(view) ||
     only ||
+    Boolean(minimum) ||
     Boolean(query);
   $("#metric").hidden = !$("#trio").hidden;
   $("#list").innerHTML =
@@ -223,8 +230,8 @@ export function renderList({
  <span class="rate">${percent(rate)}</span>
  <span class="items">${chips(items) || "상세 구성 보기"}</span>
 </button>
- <div class="controls"><span class="price">${money(p.price)}</span><button class="pick" data-action="compare" aria-label="${origin(p)} 비교" aria-pressed="${pick}" ${!pick && picks.size >= 3 ? "disabled" : ""}>${pick ? "✓" : "＋"} 비교</button>
- <div class="qty"><button aria-label="${origin(p)} 감소" data-action="minus" ${q ? "" : "disabled"}>−</button><span>${q}</span><button aria-label="${origin(p)} 추가" data-action="plus" ${q >= (p.limit ?? 300) ? "disabled" : ""}>+</button></div></div></article>`;
+ <div class="controls"><span class="price">${money(p.price)}</span><button class="pick" data-action="compare" aria-label="${origin(p)} 비교" aria-pressed="${pick}" ${!pick && picks.size >= 3 ? "disabled" : ""}>${pick ? "✓" : sign(true)} 비교</button>
+ <div class="qty"><button aria-label="${origin(p)} 감소" data-action="minus" ${q ? "" : "disabled"}>${sign(false)}</button><span>${q}</span><button aria-label="${origin(p)} 추가" data-action="plus" ${q >= (p.limit ?? 300) ? "disabled" : ""}>${sign(true)}</button></div></div></article>`;
       })
       .join("") ||
     '<p class="empty">조건에 맞는 상품이 없습니다. 필터와 숨김·종료 포함 설정을 확인하세요.</p>';

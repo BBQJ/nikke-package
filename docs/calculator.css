@@ -242,8 +242,9 @@ h1 {
 .qty button {
   height: 32px;
   width: 34px;
-  font-size: 21px;
-  font-weight: 400;
+  display: grid;
+  place-items: center;
+  padding: 0;
 }
 .qty button:last-child {
   color: var(--green);
@@ -399,7 +400,7 @@ dialog:has(.matrix) {
     min-width: 102px;
   }
   .qty button {
-    width: 35px;
+    width: 36px;
     height: 32px;
   }
   .pick {
@@ -484,5 +485,99 @@ dialog:has(.matrix) .sticky {
   }
   .matrix thead th {
     top: 48px;
+  }
+}
+
+.sign {
+  position: static;
+  display: block;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.pick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.pick .sign {
+  width: 12px;
+  height: 12px;
+}
+#thresholds {
+  display: flex;
+  gap: 4px;
+}
+#thresholds button {
+  border-color: var(--wash);
+  color: var(--score);
+  background: var(--wash);
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 9px;
+  height: 30px;
+  font-weight: 650;
+}
+#thresholds button[aria-pressed="true"] {
+  background: var(--score);
+  color: #0b1620;
+  border-color: var(--score);
+}
+#thresholds button:hover {
+  border-color: var(--score);
+}
+@media (max-width: 520px) {
+  .filter {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #thresholds button {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  #thresholds button span {
+    display: none;
+  }
+  #thresholds button:after {
+    content: "↑";
+  }
+  #metric {
+    display: none;
+  }
+  #trio {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+  .filter label {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .filter input {
+    margin: 0;
+  }
+}
+@media (max-width: 374px) {
+  #trio span {
+    display: none;
+  }
+  #trio:before {
+    content: "3종";
+  }
+  .filter {
+    gap: 4px;
+  }
+  #thresholds button {
+    padding-inline: 4px;
+  }
+  #trio {
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+  .filter label {
+    font-size: 11px;
+  }
+  #count {
+    font-size: 12px;
   }
 }

@@ -99,3 +99,26 @@ for (const item of [
 }
 assert(visible({ batch: "b", end: "2026-12-30" }, false, now - 1));
 assert(visible({ hidden: false }, false));
+import { initialGroup } from "./docs/collections.js";
+assert.equal(initialGroup(d, null, now), christmas);
+assert.equal(initialGroup(d, "all", now), "all");
+assert.equal(initialGroup(d, "주간", now), "주간");
+const groupAt = (date, requested = null) =>
+  initialGroup(
+    {
+      views: {
+        전체: [
+          { batch: "20270101-a", start: "2027-01-01", end: "2027-01-10" },
+          { batch: "20270104-b", start: null, end: "2027-01-08" },
+        ],
+      },
+    },
+    requested,
+    Date.parse(date + "+09:00"),
+  );
+assert.equal(groupAt("2026-12-31T23:59:59"), christmas);
+assert.equal(groupAt("2027-01-01T00:00:00"), "20270101-a");
+assert.equal(groupAt("2027-01-04T00:00:00"), "20270104-b");
+assert.equal(groupAt("2027-01-04T00:00:00", "christmas"), christmas);
+assert.equal(groupAt("2027-01-08T05:00:00"), "20270101-a");
+assert.equal(groupAt("2027-01-10T05:00:00"), "all");

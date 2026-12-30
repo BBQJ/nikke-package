@@ -76,9 +76,30 @@
       </div>
       <div class="filter">
         <strong id="count"></strong
-        ><button type="button" hidden id="trio">Ⅰ·Ⅱ·Ⅲ 비교</button
-        ><span id="metric"></span
-        ><label><input type="checkbox" id="hidden" />숨김·종료 포함</label>
+        ><button type="button" hidden id="trio" aria-label="Ⅰ·Ⅱ·Ⅲ 비교">
+          <span>Ⅰ·Ⅱ·Ⅲ</span> 비교</button
+        ><span id="metric"></span>
+        <div id="thresholds" role="group" aria-label="최소 효율">
+          <button
+            type="button"
+            data-min="0.8"
+            aria-label="효율 80% 이상"
+            aria-pressed="false"
+            class="high"
+          >
+            80%<span> 이상</span>
+          </button>
+          <button
+            type="button"
+            data-min="1"
+            aria-label="효율 100% 이상"
+            aria-pressed="false"
+            class="excellent"
+          >
+            100%<span> 이상</span>
+          </button>
+        </div>
+        <label><input type="checkbox" id="hidden" />숨김·종료 포함</label>
       </div>
       <div id="list"></div>
       <p>

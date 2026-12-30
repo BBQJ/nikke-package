@@ -1,4 +1,4 @@
-import { christmas, groups } from "./collections.js";
+import { christmas, initialGroup } from "./collections.js";
 import { renderList, compare, toggleCompare, changeGroup } from "./list.js";
 import { period } from "./register.js";
 import { calculate } from "./math.js";
@@ -8,9 +8,7 @@ const pct = (x) => fmt(x * 100) + "%",
   form = $("#form"),
   v = values();
 const url = new URL(location.href);
-const initial = url.searchParams.get("group");
-if (initial === "christmas") changeGroup(christmas);
-else if (groups(d).some(([k]) => k === initial)) changeGroup(initial);
+changeGroup(initialGroup(d, url.searchParams.get("group")));
 let view = "전체",
   only = false;
 const rows = () => d.views[view],
@@ -44,12 +42,10 @@ $("#collections").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
   changeGroup(b.dataset.group);
-  if (b.dataset.group === "all") url.searchParams.delete("group");
-  else
-    url.searchParams.set(
-      "group",
-      b.dataset.group === christmas ? "christmas" : b.dataset.group,
-    );
+  url.searchParams.set(
+    "group",
+    b.dataset.group === christmas ? "christmas" : b.dataset.group,
+  );
   history.replaceState(null, "", url);
   only = false;
   view = "전체";
@@ -168,6 +164,16 @@ $("#tabs").onclick = (e) => {
   }
 };
 $("#search").oninput = $("#hidden").onchange = $("#sort").onchange = render;
+$("#thresholds").onclick = (e) => {
+  const button = e.target.closest("button");
+  if (!button) return;
+  for (const b of $("#thresholds").children)
+    b.setAttribute(
+      "aria-pressed",
+      b === button && b.getAttribute("aria-pressed") !== "true",
+    );
+  render();
+};
 $("#only").onclick = () => {
   only = !only;
   render();
@@ -198,7 +204,9 @@ $("#cart").onclick = () => {
   };
 };
 render();
-
+const active = $("#collections [aria-pressed=true]");
+if (active.offsetLeft + active.offsetWidth > $("#collections").clientWidth)
+  active.scrollIntoView({ block: "nearest", inline: "center" });
 if (d.views.전체.some((p) => p.batch)) {
   let last = "";
   setInterval(() => {
