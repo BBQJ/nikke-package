@@ -204,26 +204,22 @@ export function renderList({
   $("#metric").hidden = !$("#trio").hidden;
   $("#list").innerHTML =
     list
-      .map(({ p, items, rate, pulls }) => {
+      .map(({ p, items, rate }) => {
         const q = num(p),
           pick = picks.has(p);
-        const meta = [
+        const status = [
           p.hidden ? "시트 숨김" : "",
-          p.batch
-            ? origin(p)
-            : batchOf(p, view) === christmas
-              ? "크리스마스"
-              : "",
-          pulls ? "모집 " + fmt(pulls) + "회" : "",
+          p.batch ? origin(p).split(" · ").at(-1) : "",
           warning(p) ? "⚠ 수량 차이" : "",
-        ].filter(Boolean);
+        ]
+          .filter(Boolean)
+          .join(" · ");
         return `<article class="row${q ? " chosen" : ""}" data-id="${p.id}" data-row="${p.row ?? ""}">
- <button class="name" data-action="detail"><span class="title">${text(p.name.split("\n- ")[0])}<span aria-hidden="true"> ›</span></span>
+ <button class="name" data-action="detail"><span class="title">${status ? `<em>${text(status)}</em> ` : ""}${text(p.name.split("\n- ")[0])}<span aria-hidden="true"> ›</span></span>
  <span class="rate">${percent(rate)}</span>
  <span class="items">${chips(items) || "상세 구성 보기"}</span>
- <span class="price">${money(p.price)}</span>
- <span class="meta">${meta.join(" · ")}</span></button>
- <div class="controls"><button class="pick" data-action="compare" aria-label="${origin(p)} 비교" aria-pressed="${pick}" ${!pick && picks.size >= 3 ? "disabled" : ""}>${pick ? "✓" : "＋"} 비교</button>
+</button>
+ <div class="controls"><span class="price">${money(p.price)}</span><button class="pick" data-action="compare" aria-label="${origin(p)} 비교" aria-pressed="${pick}" ${!pick && picks.size >= 3 ? "disabled" : ""}>${pick ? "✓" : "＋"} 비교</button>
  <div class="qty"><button aria-label="${origin(p)} 감소" data-action="minus" ${q ? "" : "disabled"}>−</button><span>${q}</span><button aria-label="${origin(p)} 추가" data-action="plus" ${q >= (p.limit ?? 300) ? "disabled" : ""}>+</button></div></div></article>`;
       })
       .join("") ||

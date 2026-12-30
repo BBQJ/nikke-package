@@ -10,6 +10,7 @@ export const $ = (s) => document.querySelector(s),
 export const d = await fetch("catalog.json", { cache: "no-cache" })
   .then((r) => r.json())
   .catch((e) => {
+    $("#info").classList.add("warn");
     $("#info").textContent = "상품 자료를 읽지 못했습니다. 새로고침해 주세요.";
     throw e;
   });

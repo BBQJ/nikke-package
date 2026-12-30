@@ -21,7 +21,7 @@ for (const [view, row, rate, total, pulls] of checks) {
   near(c.total / p.price, total, view + row + " total");
   if (pulls !== null) near(c.pulls, pulls, view + row + " pulls");
 }
-assert.equal(d.views.전체.length, 411);
+assert.equal(d.views.전체.length, 410);
 assert.equal(derive(d, { ...base, D25: 100 }).J29, 300);
 assert.equal(derive(d, { ...base, G14: 1, H14: 0 }).H22, 2160);
 const monthly = d.views.전체.find((p) => p.row === 281);
@@ -61,7 +61,7 @@ for (const [k, n] of Object.entries({
   }
 }
 for (const [group, count] of Object.entries({
-  all: 138,
+  all: 137,
   일간: 9,
   주간: 9,
   월간: 10,
@@ -72,4 +72,11 @@ for (const [group, count] of Object.entries({
     d.views.전체.filter((p) => !p.hidden && inGroup(p, "전체", group)).length,
     count,
   );
+}
+
+for (const view of ["전체", "픽업", "뽑기"]) {
+  const passes = d.views[view].filter((p) => p.name === "특뽑패스");
+  assert.equal(passes.length, 1);
+  assert.equal(passes[0].price, 30000);
+  assert(!d.views[view].some((p) => /DRINK PASS|MONK PASS/i.test(p.name)));
 }
