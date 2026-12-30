@@ -19,7 +19,10 @@ for (const [view, row, rate, total, pulls] of checks) {
   const c = calculate(p, v, d.slots, {}, view);
   near(c.rate, rate, view + row);
   near(c.total / p.price, total, view + row + " total");
-  if (pulls !== null) near(c.pulls, pulls, view + row + " pulls");
+  // 시트 N열보다 일반티켓 5장을 더 반영하는 운영자 승인 예외
+  const corrected = view === "전체" && [342, 343, 350, 351].includes(row);
+  if (pulls !== null)
+    near(c.pulls, pulls + (corrected ? 5 : 0), view + row + " pulls");
 }
 assert.equal(d.views.전체.length, 410);
 assert.equal(derive(d, { ...base, D25: 100 }).J29, 300);
@@ -141,7 +144,7 @@ const supplemented = Object.values(expanded.views).flat();
 assert.equal(new Set(supplemented.map((p) => p.id)).size, supplemented.length);
 const counts = {
   all: [
-    [137, 120, 129, 54, 19, 14],
+    [137, 120, 128, 54, 19, 14],
     [410, 400, 410, 134, 69, 50],
   ],
   [christmas]: [
@@ -173,7 +176,7 @@ const counts = {
     [98, 98, 98, 54, 0, 0],
   ],
   패스: [
-    [3, 2, 4, 1, 0, 0],
+    [3, 2, 3, 1, 0, 0],
     [6, 4, 6, 2, 0, 0],
   ],
 };
@@ -223,7 +226,7 @@ for (const r of [342, 343, 350, 351]) {
   const c = calculate(p, v, d.slots, {}, "뽑기");
   const tickets = r % 2 ? 25 : 20;
   near(c.main, (p.counts[0] + tickets * 150) * 5, p.id);
-  near(c.pulls, p.counts[0] / 300 + tickets - 5, p.id);
+  near(c.pulls, p.counts[0] / 300 + tickets, p.id);
 }
 console.log(
   supplemented.length - all.length,
@@ -232,9 +235,9 @@ console.log(
 import { ticketDifference } from "./docs/purpose.js";
 for (const key of ["전체", "뽑기"]) {
   const flagged = expanded.views[key].filter((p) => ticketDifference(p, key));
-  assert.deepEqual(
-    flagged.map((p) => p.row),
-    [342, 343, 350, 351],
-  );
-  for (const p of flagged) assert.equal(ticketDifference(p, key).gap, 5);
+  assert.equal(flagged.length, 0);
+  const passes = expanded.views[key].filter((p) => p.name === "미션 패스");
+  assert.equal(passes.length, 2);
+  assert.equal(passes.find((p) => p.desc.includes("SSR몰드")).hidden, true);
+  assert.equal(passes.find((p) => p.desc.includes("하이퀄리티")).hidden, false);
 }
