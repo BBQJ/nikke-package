@@ -1,0 +1,461 @@
+body {
+  background:
+    radial-gradient(ellipse 950px 380px at 55% 20px, #11272d90, transparent),
+    #0a1015;
+}
+header > div {
+  height: 58px;
+}
+section {
+  padding: 28px 0;
+}
+section svg {
+  right: 4%;
+}
+h1 {
+  font-size: 32px;
+}
+#collections {
+  display: flex;
+  overflow-x: auto;
+  gap: 7px;
+  padding: 4px 0 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #34474f transparent;
+}
+#collections button {
+  border-radius: 24px;
+  flex: none;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-color: #2c3c44;
+  background: #121c22;
+}
+#collections button[aria-pressed="true"] {
+  color: #07291f;
+  background: var(--green);
+  border-color: var(--green);
+}
+#collections button span {
+  color: #92d6ff;
+}
+#collections button[aria-pressed="true"] span {
+  color: inherit;
+}
+#collections button:hover {
+  border-color: var(--green);
+}
+#tabs {
+  position: sticky;
+  top: 0;
+  background: #0c151bf7;
+  z-index: 2;
+}
+#tabs button {
+  flex: 1;
+}
+.tools {
+  margin: 16px 0 8px;
+}
+#search {
+  background-color: #10191f;
+}
+.filter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 0 13px;
+  color: var(--dim);
+}
+.filter label {
+  margin-left: auto;
+  cursor: pointer;
+  gap: 5px;
+}
+.filter input {
+  height: 16px;
+  width: 16px;
+}
+#count {
+  letter-spacing: 0;
+  font-size: 14px;
+  color: #edf6f6;
+}
+#metric {
+  border-left: 1px solid #36505a;
+  padding-left: 10px;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 146px;
+  padding: 18px 20px;
+  gap: 20px;
+  background: linear-gradient(110deg, #17232c, #121b22);
+  border: 1px solid #23323b;
+  border-radius: 14px;
+  margin-bottom: 10px;
+}
+.row.chosen {
+  background: linear-gradient(100deg, #132c2c, #122327);
+}
+.name {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title rate" "meta price" "items items";
+  gap: 3px 14px;
+  text-align: left;
+  white-space: normal;
+}
+.name:hover {
+  color: inherit;
+}
+.name:hover .title,
+.title span {
+  color: var(--green);
+}
+.title {
+  grid-area: title;
+  font-size: 18px;
+  letter-spacing: -0.45px;
+}
+.meta {
+  grid-area: meta;
+  color: #a9bbc7;
+  font-size: 13px;
+  font-weight: 450;
+}
+.price {
+  grid-area: price;
+  text-align: right;
+  font-size: 15px;
+}
+.rate {
+  grid-area: rate;
+  text-align: right;
+  font-size: 23px;
+  line-height: 1.2;
+  letter-spacing: -0.7px;
+}
+.rate:after {
+  display: none;
+}
+.items {
+  grid-area: items;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 450;
+  background: #23313c;
+  color: #c0d1dc;
+  padding: 4px 8px;
+  border-radius: 5px;
+  line-height: 1.45;
+}
+.item strong {
+  font-size: inherit;
+  letter-spacing: 0;
+  color: #fff;
+  font-weight: 700;
+}
+.gem {
+  color: #8de1ff;
+  background: #143448;
+}
+.gold {
+  color: #ffda86;
+  background: #393122;
+}
+.blue {
+  color: #b6baff;
+  background: #282e50;
+}
+.core {
+  color: #ffa9ba;
+  background: #3d2635;
+}
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  justify-content: center;
+  border-left: 1px solid #2a3b43;
+  padding-left: 20px;
+}
+.pick {
+  border-color: #354650;
+  background: transparent;
+  font-size: 13px;
+  padding: 7px 10px;
+  color: #b9cad3;
+}
+.pick[aria-pressed="true"],
+#compare:enabled {
+  background: #153e39;
+  border-color: #47bb9d;
+  color: var(--green);
+}
+.qty {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  min-width: 124px;
+  font-weight: 600;
+}
+.qty button {
+  height: 38px;
+  width: 39px;
+  font-size: 21px;
+  font-weight: 400;
+}
+.qty button:last-child {
+  color: var(--green);
+}
+footer {
+  z-index: 3;
+  backdrop-filter: blur(16px);
+  background: #111d24f2;
+}
+#total {
+  flex: 1;
+  min-width: 0;
+}
+#compare,
+#cart {
+  min-height: 44px;
+  padding: 11px 22px;
+  font-weight: 700;
+}
+dialog:has(.matrix) {
+  width: min(740px, 98%);
+  padding: 14px;
+  max-height: 90dvh;
+}
+.matrix {
+  width: 100%;
+  font-size: 14px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.matrix th,
+.matrix td {
+  padding: 9px 4px;
+  text-align: right;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #2c3942;
+}
+.matrix th:first-child {
+  text-align: left;
+  color: #b4c7d4;
+  font-weight: 500;
+  width: 24%;
+}
+.matrix thead th {
+  background: #1c2c36;
+  vertical-align: top;
+}
+.matrix .best td {
+  color: var(--green);
+  font-size: 17px;
+  font-weight: 750;
+}
+.matrix tr:nth-child(even) td {
+  background: #18232b;
+}
+#clearCompare {
+  margin-top: 7px;
+}
+.empty {
+  padding: 32px 0;
+  text-align: center;
+}
+@media (max-width: 740px) {
+  header > div {
+    height: 49px;
+  }
+  section {
+    padding: 13px 0 9px;
+  }
+  section small {
+    display: none;
+  }
+  section svg {
+    height: 84%;
+    top: 0;
+    right: -3%;
+  }
+  section p {
+    margin: 3px 0;
+    font-size: 11px;
+    max-width: 83%;
+  }
+  h1 {
+    font-size: 23px;
+    margin: 0;
+    letter-spacing: -1px;
+  }
+  #collections {
+    margin-right: -4vw;
+    padding: 6px 4vw 6px 0;
+    scrollbar-width: none;
+  }
+  #collections button {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  #tabs button {
+    padding: 10px 0;
+  }
+  .tools {
+    margin: 11px 0 4px;
+    gap: 6px;
+  }
+  .tools > * {
+    height: 39px;
+    font-size: 12px;
+  }
+  #search {
+    font-size: 16px;
+    padding-inline: 9px;
+  }
+  #search::placeholder {
+    font-size: 12px;
+  }
+  .filter {
+    padding: 5px 0 9px;
+  }
+  .row {
+    display: block;
+    padding: 13px 13px 9px;
+    border-radius: 12px;
+  }
+  .name {
+    width: 100%;
+    gap: 2px 7px;
+  }
+  .title {
+    font-size: 15px;
+  }
+  .rate {
+    font-size: 20px;
+  }
+  .price {
+    font-size: 14px;
+  }
+  .meta {
+    font-size: 12px;
+  }
+  .items {
+    gap: 4px;
+    margin-top: 7px;
+  }
+  .item {
+    font-size: 12px;
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  .controls {
+    border: 0;
+    border-top: 1px solid #293942;
+    margin-top: 10px;
+    padding: 7px 0 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .pick {
+    min-height: 36px;
+    padding: 6px 11px;
+  }
+  .qty button {
+    height: 36px;
+    width: 40px;
+  }
+  footer {
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  }
+  footer > div {
+    gap: 6px;
+  }
+  #cart,
+  #compare {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+  #total strong {
+    letter-spacing: 0;
+    font-size: 14px;
+  }
+  #total .sub {
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  dialog:has(.matrix) {
+    padding: 9px;
+  }
+  .matrix {
+    font-size: 12px;
+    letter-spacing: -0.4px;
+  }
+  .matrix th,
+  .matrix td {
+    padding: 8px 2px;
+  }
+  .matrix .best td {
+    font-size: 14px;
+  }
+  .matrix .sub {
+    font-size: 10px;
+  }
+}
+@media (max-width: 355px) {
+  .matrix {
+    font-size: 11px;
+  }
+  .title {
+    font-size: 14px;
+  }
+  #cart,
+  #compare {
+    padding: 8px;
+  }
+  .item {
+    font-size: 11px;
+  }
+  #total strong {
+    font-size: 12px;
+  }
+}
+
+#trio {
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green);
+  background: #153633;
+  border-color: #305650;
+}
+.matrix thead th {
+  position: sticky;
+  top: 54px;
+}
+dialog:has(.matrix) .sticky {
+  top: -14px;
+  z-index: 1;
+}
+@media (max-width: 740px) {
+  dialog:has(.matrix) .sticky {
+    top: -9px;
+  }
+  .matrix thead th {
+    top: 48px;
+  }
+}

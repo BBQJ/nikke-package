@@ -1,0 +1,127 @@
+// 2026년 12월 검수된 원장 행 매핑. 상품명 대신 탭과 원본 행으로 연결한다.
+const linked = {
+  전체: {
+    179: "basic-kit",
+    180: "core-collection",
+    181: "company-gift",
+    182: "masters-custom",
+    183: "masters-module",
+    184: "advanced-module-plus",
+    185: "backup-master",
+    186: "select-grow-1",
+    187: "select-grow-2",
+    417: "first-xmas-1",
+    418: "first-xmas-2",
+    419: "first-xmas-3",
+  },
+  픽업: {
+    43: "first-xmas-1",
+    44: "first-xmas-2",
+    45: "first-xmas-3",
+    46: "basic-kit",
+    47: "core-collection",
+    48: "company-gift",
+    49: "masters-custom",
+    50: "masters-module",
+    51: "advanced-module-plus",
+    52: "backup-master",
+    53: "select-grow-1",
+    54: "select-grow-2",
+  },
+  뽑기: {
+    57: "first-xmas-1",
+    58: "first-xmas-2",
+    59: "first-xmas-3",
+    60: "basic-kit",
+    61: "core-collection",
+    62: "company-gift",
+    63: "masters-custom",
+    64: "masters-module",
+    65: "advanced-module-plus",
+    66: "backup-master",
+    67: "select-grow-1",
+    68: "select-grow-2",
+  },
+  코더: {
+    15: "core-collection",
+    18: "backup-master",
+    22: "company-gift",
+    24: "first-xmas-1",
+    25: "select-grow-1",
+    26: "select-grow-2",
+  },
+  스킬칩: {
+    11: "select-grow-2",
+    14: "select-grow-1",
+    23: "first-xmas-2",
+    24: "first-xmas-3",
+  },
+  모듈: {
+    14: "advanced-module-plus",
+    16: "masters-module",
+    19: "first-xmas-2",
+    20: "first-xmas-3",
+  },
+};
+
+export const christmas = "shop-202612-9c511fc7";
+export const familyOf = (p, view) => p.family ?? linked[view][p.row];
+export const batchOf = (p, view) =>
+  p.batch ?? (familyOf(p, view) ? christmas : null);
+const recurring = {
+  일간: /^\(일일\)|^\(일간\)/,
+  주간: /^\(주간\)/,
+  월간: /^\(월간\)/,
+  신규: /신입지휘관|신규지휘관/,
+  복귀: /복귀/,
+  팝업: /^\(팝업\)/,
+  패스: /패스|PASS/i,
+};
+export function groups(d) {
+  const batches = new Map();
+  for (const p of d.views.전체) {
+    if (!p.batch) continue;
+    if (!batches.has(p.batch)) batches.set(p.batch, new Set());
+    batches.get(p.batch).add(p.event);
+  }
+  const events = [...batches]
+    .sort(([a], [b]) => b.localeCompare(a))
+    .map(([id, set]) => [
+      id,
+      [...set][0] + (set.size > 1 ? " 외" : "") + " · " + id.slice(2, 8),
+    ]);
+  return [
+    ["all", "전체보기"],
+    ...events,
+    [christmas, "크리스마스 패키지"],
+    ...Object.keys(recurring).map((k) => [k, k]),
+  ];
+}
+export function inGroup(p, view, key) {
+  if (key === "all") return true;
+  if (Object.hasOwn(recurring, key)) return recurring[key].test(p.name);
+  return batchOf(p, view) === key;
+}
+export function contents(d, p, view) {
+  const batch = batchOf(p, view);
+  const offer =
+    batch &&
+    d.history?.find((q) => q.batch === batch && q.family === familyOf(p, view));
+  if (offer)
+    return offer.grants.map(({ resource_id: id, quantity: n }) => {
+      const name = d.labels[id];
+      return id.endsWith("_hour")
+        ? [name.replace("1시간", ""), n + "시간"]
+        : [name, String(n)];
+    });
+  const desc = p.desc || p.name.split("\n- ")[1] || "";
+  return desc
+    .split(/\s+\/\s+|\n/)
+    .filter(Boolean)
+    .map((str) => {
+      const match = str
+        .trim()
+        .match(/^(.+?)\s+(?:×\s*)?([\d,.]+(?:K|개|시간|H|장)?)$/i);
+      return match ? [match[1], match[2]] : [str, ""];
+    });
+}

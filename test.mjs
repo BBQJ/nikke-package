@@ -30,3 +30,46 @@ assert.equal(
   1500,
 );
 console.log(checks.length, "verified");
+import { inGroup, christmas, familyOf, contents } from "./docs/collections.js";
+import history from "./kit/previous.json" with { type: "json" };
+import resources from "./kit/resources.json" with { type: "json" };
+const catalog = {
+  history,
+  labels: Object.fromEntries(
+    resources.map((x) => [x.resource_id, x.package_label]),
+  ),
+};
+for (const [k, n] of Object.entries({
+  전체: 12,
+  픽업: 12,
+  뽑기: 12,
+  코더: 6,
+  스킬칩: 4,
+  모듈: 4,
+})) {
+  const set = d.views[k].filter((p) => inGroup(p, k, christmas));
+  assert.equal(set.length, n);
+  assert.equal(new Set(set.map((p) => familyOf(p, k))).size, n);
+  for (const p of set) {
+    const offer = history.find((q) => q.family === familyOf(p, k));
+    assert.equal(offer.price, p.price);
+    assert.equal(
+      offer.name.replaceAll(" ", ""),
+      p.name.split("\n")[0].replaceAll(" ", ""),
+    );
+    assert.equal(contents(catalog, p, k).length, offer.grants.length);
+  }
+}
+for (const [group, count] of Object.entries({
+  all: 138,
+  일간: 9,
+  주간: 9,
+  월간: 10,
+  신규: 7,
+  복귀: 5,
+})) {
+  assert.equal(
+    d.views.전체.filter((p) => !p.hidden && inGroup(p, "전체", group)).length,
+    count,
+  );
+}

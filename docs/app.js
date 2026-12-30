@@ -1,3 +1,5 @@
+import { christmas, groups } from "./collections.js";
+import { renderList, compare, toggleCompare, changeGroup } from "./list.js";
 import { period } from "./register.js";
 import { calculate } from "./math.js";
 import { d, state, values, save, $, text, fmt, money } from "./store.js";
@@ -5,6 +7,10 @@ const pct = (x) => fmt(x * 100) + "%",
   modal = $("dialog"),
   form = $("#form"),
   v = values();
+const url = new URL(location.href);
+const initial = url.searchParams.get("group");
+if (initial === "christmas") changeGroup(christmas);
+else if (groups(d).some(([k]) => k === initial)) changeGroup(initial);
 let view = "전체",
   only = false;
 const rows = () => d.views[view],
@@ -34,62 +40,29 @@ function summary() {
   return `<strong>${view} · ${count}개 · ${money(cost)}</strong><span class="sub">전체 효율 ${cost ? pct(total / cost) : "—"}　${view === "전체" ? "모집 " + fmt(pulls) + "회" : view + " " + (cost ? pct(focus / cost) : "—")}</span>`;
 }
 function render() {
-  const data = rows();
-  $("#info").textContent =
-    "시트 " +
-    d.date +
-    " · 종합 " +
-    d.views.전체.length +
-    "건 · 웹 추가 " +
-    d.views.전체.filter((p) => p.batch).length +
-    "건";
-  $("#tabs").innerHTML = Object.keys(d.views)
-    .map(
-      (k) =>
-        `<button class="${k === view ? "active" : ""}" aria-pressed="${k === view}">${k}</button>`,
-    )
-    .join("");
-  $("#only").className = only ? "active" : "";
-  $("#only").setAttribute("aria-pressed", only);
-  const clean = (s) => s.toLowerCase().replace(/\s/g, "");
-  const query = clean($("#search").value);
-  const list = data
-    .filter(
-      (p) =>
-        (only ? num(p) : !hidden(p) || $("#hidden").checked || query) &&
-        (clean((p.batch ?? p.row) + p.name + p.desc + (p.event ?? "")).includes(
-          query,
-        ) ||
-          p.refs.some((r) => String(r) === query)),
-    )
-    .map((p) => ({ p, ...calc(p) }));
-  const order = $("#sort").selectedIndex;
-  list.sort(
-    (a, b) =>
-      [
-        (view === "전체"
-          ? (b.p.batch ?? "").localeCompare(a.p.batch ?? "")
-          : 0) || b.rate - a.rate,
-        a.p.price - b.p.price,
-        b.p.price - a.p.price,
-        (a.p.row ?? Infinity) - (b.p.row ?? Infinity),
-      ][order],
-  );
-  $("#count").textContent =
-    view + " " + list.length + " / " + data.length + "건";
-  $("#metric").textContent = view + " 효율";
-  $("#list").innerHTML =
-    list
-      .map(({ p, rate, pulls }, i) => {
-        const q = num(p);
-        return `<article class="line row ${q ? "chosen" : ""}" data-id="${p.id}" data-row="${p.row ?? ""}">
- <button class="name" data-action="detail"><span class="rank">${String(i + 1).padStart(2, "0")}</span><span>${text(p.name)} ›<span class="sub">${p.hidden ? "시트 숨김 · " : ""}${origin(p)}${pulls === null ? "" : " · " + (view === "픽업" ? "픽업" : "모집") + " " + fmt(pulls) + "회"}${warning(p) ? " · ⚠ 수량 차이" : ""}</span></span></button>
- <span>${money(p.price)}</span><span class="rate" style="--w:${Math.min(rate * 100, 100)}%">${pct(rate)}</span>
- <div class="qty"><button aria-label="${origin(p)} 감소" data-action="minus" ${q ? "" : "disabled"}>−</button>${q}<button aria-label="${origin(p)} 추가" data-action="plus" ${q >= (p.limit ?? 300) ? "disabled" : ""}>+</button></div></article>`;
-      })
-      .join("") || "<p>조건에 맞는 상품이 없습니다.</p>";
+  renderList({ d, view, only, rows, calc, num, hidden, origin, warning });
   $("#total").innerHTML = summary();
 }
+$("#collections").onclick = (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  changeGroup(b.dataset.group);
+  if (b.dataset.group === "all") url.searchParams.delete("group");
+  else
+    url.searchParams.set(
+      "group",
+      b.dataset.group === christmas ? "christmas" : b.dataset.group,
+    );
+  history.replaceState(null, "", url);
+  only = false;
+  view = "전체";
+  $("#search").value = "";
+  $("#hidden").checked = false;
+  render();
+  b.scrollIntoView({ block: "nearest", inline: "nearest" });
+};
+$("#trio").onclick = () => compare(view, d, calc, open, render, true);
+$("#compare").onclick = () => compare(view, d, calc, open, render);
 function open(title, body) {
   form.innerHTML =
     '<div class="pair sticky"><h2>' +
@@ -178,6 +151,11 @@ $("#list").onclick = (e) => {
   const p = rows().find((p) => p.id === b.closest("article").dataset.id),
     op = b.dataset.action;
   if (op === "detail") return detail(p);
+  if (op === "compare") {
+    toggleCompare(view, p);
+    render();
+    return;
+  }
   state.qty[p.id] = Math.min(
     p.limit ?? 300,
     Math.max(0, num(p) + (op === "plus" ? 1 : -1)),

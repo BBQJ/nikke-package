@@ -1,0 +1,231 @@
+import {
+  batchOf,
+  familyOf,
+  christmas,
+  contents,
+  groups,
+  inGroup,
+} from "./collections.js";
+import { text, fmt, money, $ } from "./store.js";
+const clean = (s) => s.toLowerCase().replace(/\s/g, "");
+const percent = (x) => fmt(x * 100) + "%";
+const tone = (s) =>
+  s.includes("쥬얼")
+    ? "gem"
+    : s.includes("고급티켓")
+      ? "gold"
+      : s.includes("일반티켓")
+        ? "blue"
+        : s.includes("코어더스트")
+          ? "core"
+          : "";
+const format = (n) => (/^\d+$/.test(n) ? fmt(Number(n)) : text(n));
+const chips = (items) =>
+  items
+    .map(
+      ([name, n]) =>
+        `<span class="item ${tone(name)}">${text(name)}${n ? " <strong>" + format(n) + "</strong>" : ""}</span>`,
+    )
+    .join("");
+const compareSets = new Map();
+let group = "all";
+export function changeGroup(key) {
+  group = key;
+}
+export function toggleCompare(view, p) {
+  const picks = compareSets.get(view);
+  if (picks.has(p)) picks.delete(p);
+  else if (picks.size < 3) picks.add(p);
+}
+export function compare(view, d, calc, open, render, quick = false) {
+  const picks = quick
+    ? new Set(
+        [1, 2, 3].map((i) =>
+          d.views[view].find(
+            (p) =>
+              batchOf(p, view) === christmas &&
+              familyOf(p, view) === "first-xmas-" + i,
+          ),
+        ),
+      )
+    : compareSets.get(view);
+  if (!picks?.size) return;
+  const products = [...picks];
+  const results = products.map(calc);
+  const items = products.map((p) => contents(d, p, view));
+  const names = new Set(items.flat().map(([k]) => k));
+  const tr = (title, values, cls = "") =>
+    '<tr class="' +
+    cls +
+    '"><th scope="row">' +
+    text(title) +
+    "</th>" +
+    values.map((x) => "<td>" + x + "</td>").join("") +
+    "</tr>";
+  const data = [
+    tr(
+      view + " 효율",
+      results.map((c) => percent(c.rate)),
+      "best",
+    ),
+    tr(
+      "가격",
+      products.map((p) => money(p.price)),
+    ),
+    tr(
+      "전체 가치",
+      results.map((c) => money(c.total)),
+    ),
+    ...(results[0].pulls === null
+      ? []
+      : [
+          tr(
+            "모집 환산",
+            results.map((c) => fmt(c.pulls) + "회"),
+          ),
+          tr(
+            "1회당",
+            results.map((c, i) =>
+              c.pulls ? money(products[i].price / c.pulls) : "—",
+            ),
+          ),
+        ]),
+    ...Array.from(names, (k) =>
+      tr(
+        k,
+        items.map(
+          (a) =>
+            a
+              .filter(([name]) => name === k)
+              .map(([, n]) => (n ? format(n) : "포함"))
+              .join(" + ") || "—",
+        ),
+      ),
+    ),
+  ];
+  open(
+    "패키지 비교",
+    `<p>상품 1개 기준 · ${view} 탭 · 최대 3종</p>
+ <table class="matrix"><thead><tr><th>상품</th>${products.map((p) => '<th scope="col">' + text(p.name.split("\n- ")[0]) + '<span class="sub">' + text(p.batch ?? p.row + "행") + "</span></th>").join("")}</tr></thead><tbody>${data.join("")}</tbody></table>
+ <p>구성은 상품 설명 기준입니다. ‘포함’은 수량 표기가 없는 항목입니다.</p>
+ <button type="button" id="clearCompare">${quick ? "목록으로" : "비교 비우기"}</button>`,
+  );
+  $("#clearCompare").onclick = () => {
+    picks.clear();
+    $("dialog").close();
+    render();
+  };
+}
+export function renderList({
+  d,
+  view,
+  only,
+  rows,
+  calc,
+  num,
+  hidden,
+  origin,
+  warning,
+}) {
+  if (!compareSets.has(view)) compareSets.set(view, new Set());
+  const picks = compareSets.get(view);
+  const filter = $("#collections");
+  if (!filter.children.length) {
+    filter.innerHTML = groups(d)
+      .map(
+        ([k, name]) =>
+          `<button data-group="${k}">${k === christmas ? '<span aria-hidden="true">❄</span> ' : ""}${text(name)}</button>`,
+      )
+      .join("");
+  }
+  for (const b of filter.children)
+    b.setAttribute("aria-pressed", b.dataset.group === group);
+  $("#info").textContent =
+    group === christmas
+      ? "퍼스트 크리스마스 3종 + 같은 회차 9종"
+      : group === "all"
+        ? "시트 " + d.date + " 기준 · 판매 여부는 게임에서 확인하세요."
+        : filter.querySelector("[aria-pressed=true]").textContent +
+          " · " +
+          view +
+          " 효율";
+  $("#tabs").innerHTML = Object.keys(d.views)
+    .map(
+      (k) =>
+        `<button class="${k === view ? "active" : ""}" aria-pressed="${k === view}">${k}</button>`,
+    )
+    .join("");
+  $("#only").className = only ? "active" : "";
+  $("#only").setAttribute("aria-pressed", only);
+  $("#compare").textContent = "비교" + (picks.size ? " " + picks.size : "");
+  $("#compare").disabled = !picks.size;
+  const query = clean($("#search").value);
+  const order = $("#sort").selectedIndex;
+  const list = rows()
+    .filter(
+      (p) =>
+        inGroup(p, view, group) &&
+        (only
+          ? num(p)
+          : group === christmas || !hidden(p) || $("#hidden").checked || query),
+    )
+    .map((p) => ({ p, items: contents(d, p, view), ...calc(p) }))
+    .filter(
+      ({ p, items }) =>
+        !query ||
+        clean(
+          (p.batch ?? p.row) +
+            p.name +
+            p.desc +
+            (p.event ?? "") +
+            items.flat().join(""),
+        ).includes(query) ||
+        p.refs.some((r) => String(r) === query),
+    );
+  list.sort((a, b) => {
+    if (order === 0 && view === "전체") {
+      const rank = (p) =>
+        p.batch ? "2" + p.batch : batchOf(p, view) === christmas ? "1" : "0";
+      const n = rank(b.p).localeCompare(rank(a.p));
+      if (n) return n;
+    }
+    if (order === 1) return a.p.price - b.p.price;
+    if (order === 2) return b.p.price - a.p.price;
+    if (order === 3) return (a.p.row ?? Infinity) - (b.p.row ?? Infinity);
+    return b.rate - a.rate;
+  });
+  $("#count").textContent = list.length + "종";
+  $("#metric").textContent = view + " 효율";
+  $("#trio").hidden =
+    group !== christmas ||
+    !["전체", "픽업", "뽑기"].includes(view) ||
+    only ||
+    Boolean(query);
+  $("#metric").hidden = !$("#trio").hidden;
+  $("#list").innerHTML =
+    list
+      .map(({ p, items, rate, pulls }) => {
+        const q = num(p),
+          pick = picks.has(p);
+        const meta = [
+          p.hidden ? "시트 숨김" : "",
+          p.batch
+            ? origin(p)
+            : batchOf(p, view) === christmas
+              ? "크리스마스"
+              : "",
+          pulls ? "모집 " + fmt(pulls) + "회" : "",
+          warning(p) ? "⚠ 수량 차이" : "",
+        ].filter(Boolean);
+        return `<article class="row${q ? " chosen" : ""}" data-id="${p.id}" data-row="${p.row ?? ""}">
+ <button class="name" data-action="detail"><span class="title">${text(p.name.split("\n- ")[0])}<span aria-hidden="true"> ›</span></span>
+ <span class="rate">${percent(rate)}</span>
+ <span class="items">${chips(items) || "상세 구성 보기"}</span>
+ <span class="price">${money(p.price)}</span>
+ <span class="meta">${meta.join(" · ")}</span></button>
+ <div class="controls"><button class="pick" data-action="compare" aria-label="${origin(p)} 비교" aria-pressed="${pick}" ${!pick && picks.size >= 3 ? "disabled" : ""}>${pick ? "✓" : "＋"} 비교</button>
+ <div class="qty"><button aria-label="${origin(p)} 감소" data-action="minus" ${q ? "" : "disabled"}>−</button><span>${q}</span><button aria-label="${origin(p)} 추가" data-action="plus" ${q >= (p.limit ?? 300) ? "disabled" : ""}>+</button></div></div></article>`;
+      })
+      .join("") ||
+    '<p class="empty">조건에 맞는 상품이 없습니다. 다른 효율 탭이나 전체보기를 선택하세요.</p>';
+}
