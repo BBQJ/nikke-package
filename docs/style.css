@@ -551,12 +551,21 @@ dialog h2 {
   margin-bottom: 12px;
   font-size: 16px;
 }
+#manual {
+  width: 100%;
+  margin-block: 10px;
+}
+#approve details {
+  margin-top: 16px;
+}
+#login,
 #publish {
   margin-top: 12px;
   background: var(--green);
   color: #082822;
   font-weight: 700;
 }
+#login:disabled,
 #publish:disabled {
   opacity: 0.5;
   cursor: default;

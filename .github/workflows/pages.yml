@@ -5,12 +5,12 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: 작업
+        description: 작업 (publish 등록 · validate 검사 · rebuild 재배포)
         type: choice
-        options: [rebuild, validate, publish]
-        default: rebuild
+        options: [publish, validate, rebuild]
+        default: publish
       package_json:
-        description: 검수 완료한 패키지 JSON
+        description: 검수한 JSON 붙여넣기
         type: string
         required: false
 permissions:
