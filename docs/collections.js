@@ -66,7 +66,8 @@ const linked = {
 };
 
 export const christmas = "shop-202612-9c511fc7";
-export const familyOf = (p, view) => p.family ?? linked[view][p.row];
+export const familyOf = (p, view) =>
+  p.fromMain ? null : (p.family ?? linked[view][p.row]);
 export const batchOf = (p, view) =>
   p.batch ?? (familyOf(p, view) ? christmas : null);
 const recurring = {
@@ -162,6 +163,7 @@ export function initialGroup(d, requested, now = Date.now()) {
 
 // 검수된 회차만 탭 사이에서 공유한다. 레거시 행은 동명 상품과 구별한다.
 export function purchaseKey(p, view) {
+  if (p.fromMain) return p.fromMain;
   const batch = batchOf(p, view);
   return batch ? batch + ":" + familyOf(p, view) : p.id;
 }

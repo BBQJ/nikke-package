@@ -1,3 +1,4 @@
+import { supplement } from "./purpose.js";
 import { purchaseKey } from "./collections.js";
 import { derive, defaults } from "./math.js";
 export const $ = (s) => document.querySelector(s),
@@ -10,6 +11,7 @@ export const $ = (s) => document.querySelector(s),
       .replaceAll(">", "&gt;");
 export const d = await fetch("catalog.json", { cache: "no-cache" })
   .then((r) => r.json())
+  .then(supplement)
   .catch((e) => {
     $("#info").classList.add("warn");
     $("#info").textContent = "상품 자료를 읽지 못했습니다. 새로고침해 주세요.";

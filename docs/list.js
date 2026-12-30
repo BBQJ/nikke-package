@@ -1,3 +1,4 @@
+import { purposeLabels } from "./purpose.js";
 import {
   batchOf,
   purchaseKey,
@@ -118,7 +119,7 @@ export function compare(view, d, calc, open, render, quick = false) {
   open(
     "패키지 비교",
     `<p>상품 1개 기준 · ${view} 탭 · 최대 3종</p>
- <table class="matrix"><thead><tr><th>상품</th>${products.map((p) => '<th scope="col">' + text(p.name.split("\n- ")[0]) + '<span class="sub">' + text(p.batch ?? p.row + "행") + "</span></th>").join("")}</tr></thead><tbody>${data.join("")}</tbody></table>
+ <table class="matrix"><thead><tr><th>상품</th>${products.map((p) => '<th scope="col">' + text(p.name.split("\n- ")[0]) + '<span class="sub">' + text(p.batch ?? (p.fromMain ? "종합 " : "") + p.row + "행") + "</span></th>").join("")}</tr></thead><tbody>${data.join("")}</tbody></table>
  <p>구성은 상품 설명 기준입니다. ‘포함’은 수량 표기가 없는 항목입니다.</p>
  <button type="button" id="clearCompare">${quick ? "목록으로" : "비교 비우기"}</button>`,
   );
@@ -167,11 +168,16 @@ export function renderList({
           " · " +
           view +
           " 효율";
-  $("#tabs").innerHTML = Object.keys(d.views)
-    .map(
-      (k) =>
-        `<button class="${k === view ? "active" : ""}" aria-pressed="${k === view}">${k}</button>`,
-    )
+  const includeHidden = $("#hidden").checked;
+  const now = Date.now();
+  const eligible = (p, k) =>
+    visible(p, includeHidden, now) && inGroup(p, k, group);
+  $("#tabs").innerHTML = Object.entries(d.views)
+    .map(([k, products]) => {
+      const exists = k === "전체" || products.some((p) => eligible(p, k));
+      const hint = k === "전체" ? "전체 재화" : purposeLabels[k];
+      return `<button class="${k === view ? "active" : ""}" aria-pressed="${k === view}" title="${exists ? hint : hint + " 해당 상품 없음"}" ${exists ? "" : "disabled"}>${k}</button>`;
+    })
     .join("");
   $("#only").className = only ? "active" : "";
   $("#only").setAttribute("aria-pressed", only);
@@ -182,15 +188,13 @@ export function renderList({
   const minimum = Number(
     $("#thresholds [aria-pressed=true]")?.dataset.min ?? 0,
   );
-  const includeHidden = $("#hidden").checked;
-  const now = Date.now();
+
   const done = new Set(state.completed);
   const list = rows()
     .filter(
       (p) =>
         !done.has(purchaseKey(p, view)) &&
-        visible(p, includeHidden, now) &&
-        inGroup(p, view, group) &&
+        eligible(p, view) &&
         (!only || num(p)),
     )
     .map((p) => ({ p, items: contents(d, p, view), ...calc(p) }))
@@ -236,10 +240,16 @@ export function renderList({
       .map(({ p, items, rate }) => {
         const q = num(p),
           pick = picks.has(p);
+        const diff = warning(p);
         const status = [
           p.hidden ? "시트 숨김" : "",
           p.batch ? origin(p).split(" · ").at(-1) : "",
-          warning(p) ? "⚠ 수량 차이" : "",
+          diff ? `⚠ 일반티켓 ${diff.gap}장 차이` : "",
+          view === "뽑기" && p.name === "미션 패스"
+            ? p.fromMain
+              ? "하이퀄리티"
+              : "SSR몰드"
+            : "",
         ]
           .filter(Boolean)
           .join(" · ");

@@ -1,3 +1,4 @@
+import { ticketDifference } from "./purpose.js";
 import { christmas, initialGroup, purchaseKey } from "./collections.js";
 import {
   renderList,
@@ -67,8 +68,11 @@ function showCompleted() {
     };
 }
 
-const origin = (p) => (p.batch ? p.batch + " · " + period(p) : p.row + "행");
-const warning = (p) => view === "전체" && [342, 343, 350, 351].includes(p.row);
+const origin = (p) =>
+  p.batch
+    ? p.batch + " · " + period(p)
+    : (p.fromMain ? "종합 " : "") + p.row + "행";
+const warning = (p) => ticketDifference(p, view);
 function summary() {
   let count = 0,
     cost = 0,
@@ -122,6 +126,7 @@ function open(title, body) {
 const pair = (a, b) =>
   '<div class="pair"><span>' + a + "</span><span>" + b + "</span></div>";
 function detail(p) {
+  const diff = warning(p);
   const c = calc(p),
     keys = new Set();
   function walk(x) {
@@ -159,17 +164,17 @@ function detail(p) {
   ];
   open(
     p.name,
-    `<p>${p.batch ? text(p.event) + " · " + origin(p) + " · " + p.version : (view === "전체" ? "패키지효율" : view === "픽업" || view === "뽑기" ? view + "효율" : view) + " " + p.row + "행"} ${p.refs.length ? "· 연결 " + p.refs.join(", ") + "행" : ""} ${p.batch ? "" : p.hidden ? "· 시트 숨김" : "· 시트 표시"}</p>
+    `<p>${p.batch ? text(p.event) + " · " + origin(p) + " · " + p.version : p.fromMain ? "패키지효율 " + p.row + "행에서 계산 · " + view : (view === "전체" ? "패키지효율" : view === "픽업" || view === "뽑기" ? view + "효율" : view) + " " + p.row + "행"} ${p.refs.length ? "· 연결 " + p.refs.join(", ") + "행" : ""} ${p.batch ? "" : p.hidden ? "· 시트 숨김" : "· 시트 표시"}</p>
  <div class="description">${text(p.desc)}</div>
- ${warning(p) ? '<p class="warn">설명과 가치 계산의 일반티켓보다 모집 횟수에 사용된 N열 수량이 5장 적습니다. 두 계산을 각각 유지했습니다.</p>' : ""}
+ ${diff ? `<p class="warn">일반티켓 수량이 원본에서 다릅니다. 설명과 효율 계산(J${p.row})에는 ${diff.used}장, 모집 횟수와 1회당 가격(N${p.row})에는 ${diff.counted}장을 사용합니다. 실제 지급량은 미확인입니다.</p>` : ""}
  ${options ? "<p>선택은 같은 원본 셀을 참조하는 상품에 함께 적용됩니다.</p>" + options : ""}
  ${pair("가격", money(p.price))}${pair("전체 가치", money(c.total) + " · " + pct(c.total / p.price))}
  ${view === "전체" ? "" : pair(view + " 가치", money(c.main) + " · " + pct(c.rate))}
  ${c.pulls === null ? "" : pair("모집 환산", fmt(c.pulls) + "회" + (c.pulls ? " · 회당 " + money(p.price / c.pulls) : ""))}
  <p>${p.batch ? (p.start ?? "시작 미확인") + " ~ " + (p.end ? p.end + " 05시 (한국)" : "종료 미확인") : "판매 기간 미확인"} · 구매 한도 ${p.limit ? p.limit + "회" : "미확인"}</p>
  <label>계획 수량 (0~${p.limit ?? 300})<input id="quantity" type="number" min="0" max="${p.limit ?? 300}" step="1" value="${num(p)}" required></label><div class="actions"><button class="primary">수량 적용</button><button type="button" id="complete">✓ 구매 완료로 숨기기</button></div>
- <p>${p.batch || p.limit ? "이 판매 회차의 연결된 탭에서" : "이 탭에서"} 목록과 계획 합계에서 제외됩니다. 상단 ‘구매 완료’에서 복원할 수 있습니다.</p>
- <details><summary>계산 근거</summary>${p.source.map((s, i) => "<p>" + (p.batch ? (i ? "기타 가치" : view === "전체" ? "모집 재화" : view) : cols[i] + p.row) + " · " + money(i ? c.rest : c.main) + "</p><code>" + text(s || "0") + "</code>").join("")}
+ <p>${p.batch || p.limit ? "이 판매 회차의 연결된 탭에서" : "이 항목과 종합표에서 파생된 연결 항목의"} 목록과 계획 합계에서 제외됩니다. 상단 ‘구매 완료’에서 복원할 수 있습니다.</p>
+ <details><summary>계산 근거</summary>${p.source.map((s, i) => "<p>" + (p.batch || p.fromMain ? (i ? "기타 가치" : view === "전체" ? "모집 재화" : view) : cols[i] + p.row) + " · " + money(i ? c.rest : c.main) + "</p><code>" + text(s || "0") + "</code>").join("")}
  ${p.counts ? "<p>모집 계산용 수량 · 쥬얼 " + p.counts[0] + " / 일반 " + p.counts[1] + " / 고급 " + p.counts[2] + "</p>" : ""}
  <a href="values.html">재화 가치 기준 보기</a></details>`,
   );
@@ -216,13 +221,20 @@ $("#list").onclick = (e) => {
   render();
 };
 $("#tabs").onclick = (e) => {
-  if (e.target.tagName === "BUTTON") {
+  if (e.target.tagName === "BUTTON" && !e.target.disabled) {
     view = e.target.textContent;
     only = false;
     render();
   }
 };
-$("#hidden").onchange = $("#sort").onchange = render;
+$("#sort").onchange = render;
+$("#hidden").onchange = () => {
+  render();
+  if ($("#tabs .active:disabled")) {
+    view = "전체";
+    render();
+  }
+};
 $("#search").oninput = () => {
   if ($("#search").value.trim() && url.searchParams.get("group") !== "all") {
     selectGroup("all");

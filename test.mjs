@@ -135,3 +135,106 @@ assert.notEqual(
   purchaseKey({ batch: "20270101-shop", family: "pass" }, "전체"),
   purchaseKey({ batch: "20270102-shop", family: "pass" }, "전체"),
 );
+import { supplement } from "./docs/purpose.js";
+const expanded = supplement(structuredClone(d));
+const supplemented = Object.values(expanded.views).flat();
+assert.equal(new Set(supplemented.map((p) => p.id)).size, supplemented.length);
+const counts = {
+  all: [
+    [137, 120, 129, 54, 19, 14],
+    [410, 400, 410, 134, 69, 50],
+  ],
+  [christmas]: [
+    [12, 3, 3, 6, 4, 4],
+    [12, 12, 12, 6, 4, 4],
+  ],
+  일간: [
+    [9, 9, 9, 2, 2, 0],
+    [13, 13, 13, 3, 2, 0],
+  ],
+  주간: [
+    [9, 7, 9, 4, 1, 0],
+    [14, 12, 14, 5, 2, 0],
+  ],
+  월간: [
+    [10, 10, 10, 2, 2, 1],
+    [18, 18, 18, 5, 3, 2],
+  ],
+  신규: [
+    [7, 3, 7, 2, 0, 0],
+    [9, 4, 9, 2, 1, 0],
+  ],
+  복귀: [
+    [5, 4, 5, 1, 0, 1],
+    [6, 5, 6, 2, 0, 1],
+  ],
+  팝업: [
+    [54, 54, 54, 34, 0, 0],
+    [98, 98, 98, 54, 0, 0],
+  ],
+  패스: [
+    [3, 2, 4, 1, 0, 0],
+    [6, 4, 6, 2, 0, 0],
+  ],
+};
+for (const [group, expected] of Object.entries(counts)) {
+  for (const hidden of [false, true]) {
+    assert.deepEqual(
+      Object.entries(expanded.views).map(
+        ([tab, rows]) =>
+          rows.filter((p) => visible(p, hidden) && inGroup(p, tab, group))
+            .length,
+      ),
+      expected[+hidden],
+      group,
+    );
+  }
+}
+const source = new Map(d.views.전체.map((p) => [p.id, p]));
+for (const [tab, rows] of Object.entries(expanded.views)) {
+  for (const p of rows.filter((p) => p.fromMain)) {
+    const main = source.get(p.fromMain);
+    assert.equal(purchaseKey(p, tab), purchaseKey(main, "전체"));
+    assert.equal(main.hidden, p.hidden);
+    for (const rates of [
+      v,
+      derive(d, { ...base, D6: 2, D8: 360, D9: 80, D17: 24, G14: 1, E6: 7 }),
+    ]) {
+      const t = calculate(p, rates, d.slots, {}, tab);
+      const ref = calculate(main, rates, d.slots, {}, "전체");
+      near(t.total, ref.total, p.id);
+      if (tab === "뽑기") near(t.main, ref.main, p.id);
+      if (main.name.startsWith("(팝업)") && tab === "픽업")
+        near(t.main, main.counts[0] * rates.D6 * rates.E6, p.id);
+    }
+  }
+}
+for (const [r, amt] of [
+  [306, 390],
+  [327, v.J24 * 1200 * 5],
+  [361, 1125],
+  [378, v.J24 * 300 * 5],
+]) {
+  const p = expanded.views.코더.find((p) => p.row === r);
+  near(calculate(p, v, d.slots, {}, "코더").main, amt, p.id);
+}
+for (const r of [342, 343, 350, 351]) {
+  const p = expanded.views.뽑기.find((p) => p.row === r);
+  const c = calculate(p, v, d.slots, {}, "뽑기");
+  const tickets = r % 2 ? 25 : 20;
+  near(c.main, (p.counts[0] + tickets * 150) * 5, p.id);
+  near(c.pulls, p.counts[0] / 300 + tickets - 5, p.id);
+}
+console.log(
+  supplemented.length - all.length,
+  "보완 항목과 108개 필터 조합 검증 완료",
+);
+import { ticketDifference } from "./docs/purpose.js";
+for (const key of ["전체", "뽑기"]) {
+  const flagged = expanded.views[key].filter((p) => ticketDifference(p, key));
+  assert.deepEqual(
+    flagged.map((p) => p.row),
+    [342, 343, 350, 351],
+  );
+  for (const p of flagged) assert.equal(ticketDifference(p, key).gap, 5);
+}
