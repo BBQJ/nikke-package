@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-16",
+  "resources": [
+    {
+      "id": "free_jewel",
+      "name": "무료쥬얼",
+      "cell": "D6",
+      "value": 1
+    },
+    {
+      "id": "regular_ticket",
+      "name": "일반티켓",
+      "cell": "D8",
+      "value": 150
+    },
+    {
+      "id": "advanced_ticket",
+      "name": "고급티켓",
+      "cell": "D9",
+      "value": 300
+    },
+    {
+      "id": "core_hour",
+      "name": "코어더스트1시간",
+      "cell": "D17",
+      "value": 9
+    },
+    {
+      "id": "credit_hour",
+      "name": "크레디트1시간",
+      "cell": "D15",
+      "value": 3
+    },
+    {
+      "id": "module_double_high_boost",
+      "name": "모듈더블하이부스트",
+      "cell": "D20",
+      "value": 2
+    },
+    {
+      "id": "custom_module",
+      "name": "커스텀모듈",
+      "cell": "D21",
+      "value": 200
+    },
+    {
+      "id": "custom_lock",
+      "name": "커스텀락키",
+      "cell": "D22",
+      "value": 0
+    },
+    {
+      "id": "code_choice",
+      "name": "코드매뉴얼선택상자",
+      "cell": "D29",
+      "value": 0.02
+    },
+    {
+      "id": "commander_pass",
+      "name": "지휘관 자유이용권",
+      "cell": "D32",
+      "value": 4
+    },
+    {
+      "id": "elysion_vip",
+      "name": "엘리시온 VIP 식사권",
+      "cell": "D33",
+      "value": 10
+    },
+    {
+      "id": "t9_box",
+      "name": "T9기업장비선택상자",
+      "cell": "D50",
+      "value": 600
+    },
+    {
+      "id": "beginner_kit",
+      "name": "초심자용관리키트",
+      "cell": "D52",
+      "value": 4
+    },
+    {
+      "id": "intermediate_kit",
+      "name": "중급자용관리키트",
+      "cell": "D53",
+      "value": 20
+    },
+    {
+      "id": "advanced_kit",
+      "name": "상급자용관리키트",
+      "cell": "D54",
+      "value": 60
+    },
+    {
+      "id": "collection_choice",
+      "name": "소장품선택박스",
+      "cell": "D58",
+      "value": 1000
+    },
+    {
+      "id": "grow_set_hour",
+      "name": "그로우세트1시간",
+      "cell": "J27",
+      "value": 13
+    },
+    {
+      "id": "supply_box_1",
+      "name": "보급물자Ⅰ",
+      "cell": "J28",
+      "value": 9
+    },
+    {
+      "id": "skill_choice",
+      "name": "스킬선택상자",
+      "cell": "J29",
+      "value": 27
+    },
+    {
+      "id": "burst_choice",
+      "name": "버스트선택상자",
+      "cell": "J30",
+      "value": 54
+    }
+  ],
+  "items": [
+    {
+      "id": "shop-202612-9c511fc7-first-xmas-1",
+      "name": "퍼스트 크리스마스 패키지 Ⅰ",
+      "price": 30000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 1500,
+        "advanced_ticket": 5,
+        "regular_ticket": 10,
+        "core_hour": 180
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-first-xmas-2",
+      "name": "퍼스트 크리스마스 패키지 Ⅱ",
+      "price": 85000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 4200,
+        "advanced_ticket": 10,
+        "regular_ticket": 20,
+        "custom_module": 5,
+        "skill_choice": 100,
+        "code_choice": 200,
+        "beginner_kit": 80,
+        "intermediate_kit": 20,
+        "advanced_kit": 10
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-first-xmas-3",
+      "name": "퍼스트 크리스마스 패키지 Ⅲ",
+      "price": 149000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 8000,
+        "advanced_ticket": 10,
+        "regular_ticket": 20,
+        "custom_module": 10,
+        "burst_choice": 100,
+        "code_choice": 400,
+        "beginner_kit": 160,
+        "intermediate_kit": 40,
+        "advanced_kit": 20
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-basic-kit",
+      "name": "베이직 키트 세트",
+      "price": 15000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 720,
+        "beginner_kit": 60
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-core-collection",
+      "name": "코어 더스트 컬렉션 세트",
+      "price": 30000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 1500,
+        "core_hour": 60,
+        "code_choice": 100
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-company-gift",
+      "name": "컴퍼니 기프트 세트",
+      "price": 45000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 2300,
+        "elysion_vip": 10,
+        "commander_pass": 10,
+        "grow_set_hour": 24
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-masters-custom",
+      "name": "마스터스 커스텀 세트",
+      "price": 45000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 2300,
+        "module_double_high_boost": 100,
+        "custom_lock": 80
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-masters-module",
+      "name": "마스터스 모듈 세트",
+      "price": 45000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 2300,
+        "credit_hour": 200,
+        "custom_module": 3
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-advanced-module-plus",
+      "name": "어드밴스드 모듈+ 세트",
+      "price": 85000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 4200,
+        "custom_module": 8,
+        "module_double_high_boost": 50
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-backup-master",
+      "name": "백업 마스터 세트",
+      "price": 85000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 4200,
+        "t9_box": 1,
+        "collection_choice": 1,
+        "supply_box_1": 120
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-select-grow-1",
+      "name": "셀렉팅 그로우 Ⅰ",
+      "price": 85000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 4200,
+        "skill_choice": 120,
+        "grow_set_hour": 40
+      }
+    },
+    {
+      "id": "shop-202612-9c511fc7-select-grow-2",
+      "name": "셀렉팅 그로우 Ⅱ",
+      "price": 149000,
+      "limit": 1,
+      "start": null,
+      "end": null,
+      "items": {
+        "free_jewel": 8000,
+        "burst_choice": 120,
+        "grow_set_hour": 40
+      }
+    }
+  ]
+}

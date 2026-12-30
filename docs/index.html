@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>니케 패키지 효율 계산기</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <div>
+      <strong><i>///</i> NIKKE <b>PACKAGE</b></strong
+      ><button id="settings">⚙　가치 설정</button>
+    </div>
+  </header>
+  <main>
+    <section>
+      <small>PACKAGE CALCULATOR</small>
+      <h1>패키지 효율 계산기</h1>
+      <p id="info">상품 불러오는 중…</p>
+      <svg viewBox="0 0 320 180" aria-hidden="true">
+        <defs>
+          <pattern
+            id="grid"
+            width="32"
+            height="16"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M0 8L16 0 32 8 16 16Z"
+              stroke="#59efcf"
+              stroke-opacity=".18"
+              fill="none"
+            />
+          </pattern>
+        </defs>
+        <path fill="url(#grid)" d="M0 90L160 10 320 90 160 170Z" />
+        <g stroke="#61f6cb" stroke-linejoin="round">
+          <path d="M64 116L165 68 265 116 164 164Z" fill="#133f3e" />
+          <path d="M92 54L167 19 236 52 160 88Z" fill="#418884" />
+          <path d="M92 54V117L160 150V88Z" fill="#194749" />
+          <path d="M160 88L236 52V115L160 150Z" fill="#0c2a31" />
+          <path
+            d="M92 70L160 103 236 68M106 62V124M147 83V144M175 81V143M221 59V122M105 48L175 81M150 27L221 59"
+            fill="none"
+            stroke-width="5"
+            stroke="#082329"
+          />
+          <path
+            d="M93 67L160 99 235 64M184 113L212 100"
+            fill="none"
+            stroke-width="4"
+          />
+          <path d="M145 53L165 43 185 53 165 63Z" fill="#74ffce" />
+          <path d="M55 54H69M62 47V61M260 87H274M267 80V94" />
+        </g>
+      </svg>
+    </section>
+    <nav id="tabs" aria-label="효율 기준"></nav>
+    <div class="tools">
+      <input
+        id="search"
+        type="search"
+        placeholder="상품명, 구성품 검색"
+        aria-label="검색"
+      /><select id="sort" aria-label="정렬">
+        <option>효율 높은 순</option>
+        <option>가격 낮은 순</option>
+        <option>가격 높은 순</option></select
+      ><button id="only">선택만 보기</button>
+    </div>
+    <div class="line caption">
+      <span id="count"></span><span>가격</span><span id="metric"></span
+      ><span>수량</span>
+    </div>
+    <div id="list"></div>
+    <p>
+      효율은 선택한 재화의 환산 가치 ÷ 가격입니다. 100%는 두 금액이 같다는
+      뜻입니다. 상품명을 누르면 구성과 단가별 계산을 볼 수 있습니다.
+    </p>
+    <p>
+      비공식 팬 계산기 · 판매 여부와 구매 한도는 게임에서 확인하세요. 설정과
+      수량은 이 브라우저에 저장됩니다.
+    </p>
+  </main>
+  <footer>
+    <div>
+      <div id="total" aria-live="polite"></div>
+      <button id="cart">구매 계획</button>
+    </div>
+  </footer>
+  <dialog><form id="form"></form></dialog>
+  <script type="module" src="app.js"></script>
+</html>
