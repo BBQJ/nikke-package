@@ -581,3 +581,14 @@ dialog:has(.matrix) .sticky {
     font-size: 12px;
   }
 }
+
+#collections #completed {
+  color: var(--green);
+  border-color: #366357;
+}
+[data-restore] {
+  white-space: nowrap;
+}
+#manage {
+  margin-left: 6px;
+}

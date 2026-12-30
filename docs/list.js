@@ -1,5 +1,6 @@
 import {
   batchOf,
+  purchaseKey,
   familyOf,
   christmas,
   contents,
@@ -8,7 +9,7 @@ import {
   visible,
   tier,
 } from "./collections.js";
-import { text, fmt, money, $ } from "./store.js";
+import { text, fmt, money, $, state } from "./store.js";
 const sign = (plus) =>
   `<svg class="sign" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8H14${plus ? "M8 2V14" : ""}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const clean = (s) => s.toLowerCase().replace(/\s/g, "");
@@ -35,6 +36,11 @@ const compareSets = new Map();
 let group = "all";
 export function changeGroup(key) {
   group = key;
+}
+export function forgetComparison(id) {
+  for (const [tab, picks] of compareSets) {
+    for (const p of picks) if (purchaseKey(p, tab) === id) picks.delete(p);
+  }
 }
 export function toggleCompare(view, p) {
   const picks = compareSets.get(view);
@@ -143,7 +149,14 @@ export function renderList({
       )
       .join("");
   }
-  for (const b of filter.children)
+  if (!$("#completed"))
+    filter.firstElementChild.insertAdjacentHTML(
+      "afterend",
+      '<button type="button" id="completed"></button>',
+    );
+  $("#completed").hidden = !state.completed.length;
+  $("#completed").textContent = "구매 완료 " + state.completed.length;
+  for (const b of filter.querySelectorAll("[data-group]"))
     b.setAttribute("aria-pressed", b.dataset.group === group);
   $("#info").textContent =
     group === christmas
@@ -171,9 +184,11 @@ export function renderList({
   );
   const includeHidden = $("#hidden").checked;
   const now = Date.now();
+  const done = new Set(state.completed);
   const list = rows()
     .filter(
       (p) =>
+        !done.has(purchaseKey(p, view)) &&
         visible(p, includeHidden, now) &&
         inGroup(p, view, group) &&
         (!only || num(p)),
@@ -208,6 +223,9 @@ export function renderList({
   $("#metric").textContent = view + " 효율";
   $("#trio").hidden =
     group !== christmas ||
+    ![1, 2, 3].every((i) =>
+      list.some(({ p }) => familyOf(p, view) === "first-xmas-" + i),
+    ) ||
     !["전체", "픽업", "뽑기"].includes(view) ||
     only ||
     Boolean(minimum) ||

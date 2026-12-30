@@ -159,3 +159,9 @@ export function initialGroup(d, requested, now = Date.now()) {
   }
   return current?.batch ?? (started ? "all" : christmas);
 }
+
+// 검수된 회차만 탭 사이에서 공유한다. 레거시 행은 동명 상품과 구별한다.
+export function purchaseKey(p, view) {
+  const batch = batchOf(p, view);
+  return batch ? batch + ":" + familyOf(p, view) : p.id;
+}

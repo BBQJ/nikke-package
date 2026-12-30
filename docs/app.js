@@ -1,5 +1,11 @@
-import { christmas, initialGroup } from "./collections.js";
-import { renderList, compare, toggleCompare, changeGroup } from "./list.js";
+import { christmas, initialGroup, purchaseKey } from "./collections.js";
+import {
+  renderList,
+  compare,
+  forgetComparison,
+  toggleCompare,
+  changeGroup,
+} from "./list.js";
 import { period } from "./register.js";
 import { calculate } from "./math.js";
 import { d, state, values, save, $, text, fmt, money } from "./store.js";
@@ -14,7 +20,53 @@ let view = "전체",
 const rows = () => d.views[view],
   num = (p) => state.qty[p.id] || 0,
   calc = (p) => calculate(p, v, d.slots, state.picks, view);
-const selected = () => rows().filter(num);
+const completed = new Set(state.completed);
+const selected = () =>
+  rows().filter((p) => num(p) && !completed.has(purchaseKey(p, view)));
+function setCompleted(id, done) {
+  if (done) {
+    completed.add(id);
+    forgetComparison(id);
+  } else completed.delete(id);
+  state.completed = [...completed];
+  save();
+  render();
+}
+function showCompleted() {
+  const byId = new Map();
+  for (const [tab, products] of Object.entries(d.views)) {
+    for (const p of products) {
+      const id = purchaseKey(p, tab);
+      if (completed.has(id) && !byId.has(id)) byId.set(id, { p, tab });
+    }
+  }
+  const ids = [...completed].reverse();
+  open(
+    "구매 완료",
+    "<p>복원하면 목록과 구매 계획에 다시 포함됩니다. 현재 필터에 따라 목록에서 보이지 않을 수 있습니다.</p>" +
+      ids
+        .map((id, i) => {
+          const { p, tab } = byId.get(id);
+          return pair(
+            text(p.name) +
+              '<span class="sub">' +
+              text(tab + " · " + origin(p)) +
+              " · " +
+              money(p.price) +
+              "</span>",
+            '<button type="button" data-restore="' + i + '">복원</button>',
+          );
+        })
+        .join(""),
+  );
+  for (const b of form.querySelectorAll("[data-restore]"))
+    b.onclick = () => {
+      setCompleted(ids[b.dataset.restore], false);
+      if (completed.size) showCompleted();
+      else modal.close();
+    };
+}
+
 const origin = (p) => (p.batch ? p.batch + " · " + period(p) : p.row + "행");
 const warning = (p) => view === "전체" && [342, 343, 350, 351].includes(p.row);
 function summary() {
@@ -38,19 +90,20 @@ function render() {
   renderList({ d, view, only, rows, calc, num, origin, warning });
   $("#total").innerHTML = summary();
 }
+function selectGroup(key) {
+  changeGroup(key);
+  url.searchParams.set("group", key === christmas ? "christmas" : key);
+  history.replaceState(null, "", url);
+}
 $("#collections").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
-  changeGroup(b.dataset.group);
-  url.searchParams.set(
-    "group",
-    b.dataset.group === christmas ? "christmas" : b.dataset.group,
-  );
-  history.replaceState(null, "", url);
+  if (b.id === "completed") return showCompleted();
+  selectGroup(b.dataset.group);
   only = false;
   view = "전체";
   $("#search").value = "";
-  $("#hidden").checked = false;
+
   render();
   b.scrollIntoView({ block: "nearest", inline: "nearest" });
 };
@@ -114,11 +167,17 @@ function detail(p) {
  ${view === "전체" ? "" : pair(view + " 가치", money(c.main) + " · " + pct(c.rate))}
  ${c.pulls === null ? "" : pair("모집 환산", fmt(c.pulls) + "회" + (c.pulls ? " · 회당 " + money(p.price / c.pulls) : ""))}
  <p>${p.batch ? (p.start ?? "시작 미확인") + " ~ " + (p.end ? p.end + " 05시 (한국)" : "종료 미확인") : "판매 기간 미확인"} · 구매 한도 ${p.limit ? p.limit + "회" : "미확인"}</p>
- <label>계획 수량 (0~${p.limit ?? 300})<input id="quantity" type="number" min="0" max="${p.limit ?? 300}" step="1" value="${num(p)}" required></label><button class="primary">수량 적용</button>
+ <label>계획 수량 (0~${p.limit ?? 300})<input id="quantity" type="number" min="0" max="${p.limit ?? 300}" step="1" value="${num(p)}" required></label><div class="actions"><button class="primary">수량 적용</button><button type="button" id="complete">✓ 구매 완료로 숨기기</button></div>
+ <p>${p.batch || p.limit ? "이 판매 회차의 연결된 탭에서" : "이 탭에서"} 목록과 계획 합계에서 제외됩니다. 상단 ‘구매 완료’에서 복원할 수 있습니다.</p>
  <details><summary>계산 근거</summary>${p.source.map((s, i) => "<p>" + (p.batch ? (i ? "기타 가치" : view === "전체" ? "모집 재화" : view) : cols[i] + p.row) + " · " + money(i ? c.rest : c.main) + "</p><code>" + text(s || "0") + "</code>").join("")}
  ${p.counts ? "<p>모집 계산용 수량 · 쥬얼 " + p.counts[0] + " / 일반 " + p.counts[1] + " / 고급 " + p.counts[2] + "</p>" : ""}
  <a href="values.html">재화 가치 기준 보기</a></details>`,
   );
+  $("#complete").onclick = () => {
+    setCompleted(purchaseKey(p, view), true);
+    modal.close();
+    $("#collections").scrollLeft = 0;
+  };
   form.querySelectorAll("select").forEach(
     (select, i) =>
       (select.onchange = () => {
@@ -163,7 +222,14 @@ $("#tabs").onclick = (e) => {
     render();
   }
 };
-$("#search").oninput = $("#hidden").onchange = $("#sort").onchange = render;
+$("#hidden").onchange = $("#sort").onchange = render;
+$("#search").oninput = () => {
+  if ($("#search").value.trim() && url.searchParams.get("group") !== "all") {
+    selectGroup("all");
+    $("#collections").scrollLeft = 0;
+  }
+  render();
+};
 $("#thresholds").onclick = (e) => {
   const button = e.target.closest("button");
   if (!button) return;
@@ -191,11 +257,15 @@ $("#cart").onclick = () => {
       .join("") +
       "<hr>" +
       summary() +
-      '<p>각 탭의 계획은 독립적입니다. 이 탭에서 선택한 숨김 상품도 합산합니다.</p><button type="button" id="clear">이 탭 비우기</button>',
+      '<p>각 탭의 계획은 독립적입니다. 시트 숨김 상품도 합산하며 구매 완료 상품은 제외합니다.</p><button type="button" id="clear">이 탭 비우기</button>' +
+      (completed.size
+        ? '<button type="button" id="manage">구매 완료 관리</button>'
+        : ""),
   );
+  if ($("#manage")) $("#manage").onclick = showCompleted;
   $("#clear").onclick = () => {
     if (confirm(view + " 탭의 구매 계획을 비울까요?")) {
-      for (const p of rows()) delete state.qty[p.id];
+      for (const p of selected()) delete state.qty[p.id];
       only = false;
       save();
       render();

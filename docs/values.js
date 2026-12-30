@@ -110,7 +110,11 @@ $("#upload").onclick = () => $("#file").click();
 $("#file").onchange = async (e) => {
   try {
     const next = parse(await e.target.files[0].text());
-    if (confirm("저장된 단가와 구매 계획을 파일 내용으로 교체할까요?")) {
+    if (
+      confirm(
+        "저장된 단가, 구매 계획과 구매 완료 기록을 파일 내용으로 교체할까요?",
+      )
+    ) {
       Object.assign(state, next);
       save();
       location.reload();

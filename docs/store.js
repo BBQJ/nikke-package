@@ -1,3 +1,4 @@
+import { purchaseKey } from "./collections.js";
 import { derive, defaults } from "./math.js";
 export const $ = (s) => document.querySelector(s),
   fmt = (x, n = 2) => x.toLocaleString("ko-KR", { maximumFractionDigits: n }),
@@ -19,6 +20,7 @@ export const blank = () => ({
   version: 2,
   values: defaults(d),
   qty: {},
+  completed: [],
   picks: {},
   overrides: {},
 });
@@ -60,6 +62,20 @@ export function parse(raw) {
     const x = s.qty[p.id] ?? 0;
     if (!Number.isInteger(x) || !valid(x, p.limit ?? 300)) throw Error();
     if (x) out.qty[p.id] = x;
+  }
+  if (s.completed !== undefined) {
+    if (
+      !Array.isArray(s.completed) ||
+      s.completed.some((id) => typeof id !== "string")
+    )
+      throw Error();
+    const ids = new Set(s.completed);
+    for (const [view, products] of Object.entries(d.views)) {
+      for (const p of products) {
+        const id = purchaseKey(p, view);
+        if (ids.delete(id)) out.completed.push(id);
+      }
+    }
   }
   return out;
 }

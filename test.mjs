@@ -122,3 +122,16 @@ assert.equal(groupAt("2027-01-04T00:00:00"), "20270104-b");
 assert.equal(groupAt("2027-01-04T00:00:00", "christmas"), christmas);
 assert.equal(groupAt("2027-01-08T05:00:00"), "20270101-a");
 assert.equal(groupAt("2027-01-10T05:00:00"), "all");
+import { purchaseKey } from "./docs/collections.js";
+const keyFor = (tab, row) =>
+  purchaseKey(
+    d.views[tab].find((p) => p.row === row),
+    tab,
+  );
+assert.equal(keyFor("전체", 417), keyFor("픽업", 43));
+assert.notEqual(keyFor("전체", 417), keyFor("전체", 418));
+assert.notEqual(keyFor("전체", 342), keyFor("전체", 350));
+assert.notEqual(
+  purchaseKey({ batch: "20270101-shop", family: "pass" }, "전체"),
+  purchaseKey({ batch: "20270102-shop", family: "pass" }, "전체"),
+);
