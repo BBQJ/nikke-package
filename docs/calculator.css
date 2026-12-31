@@ -151,16 +151,6 @@ h1 {
   line-height: 1.35;
   letter-spacing: -0.35px;
 }
-.title .fixed-pin {
-  display: inline-flex;
-  align-items: center;
-  vertical-align: 1px;
-  padding: 1px 5px 1px 3px;
-  border-radius: 5px;
-  color: #ffe4a1;
-  background: #50391d;
-  font: 700 11px/1.45 system-ui;
-}
 .title em {
   font: 500 11px system-ui;
   color: #ffca80;

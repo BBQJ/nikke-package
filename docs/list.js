@@ -34,7 +34,7 @@ const chips = (items) =>
     )
     .join("");
 const pin =
-  '<span class="fixed-pin" title="판매 중 · 상단 고정"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10v2l-1 1v6l3 3v2h-6v5l-1 2-1-2v-5H5v-2l3-3V5L7 4z" transform="rotate(35 12 12)"/></svg>고정</span> ';
+  '<span class="fixed-pin" role="img" aria-label="상단 고정">📌</span> ';
 const compareSets = new Map();
 export let group = "all";
 let previousTabs;
