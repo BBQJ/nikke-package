@@ -1,4 +1,4 @@
-import { period } from "./register.js";
+import { grantQuantity, period } from "./register.js";
 // 2026년 12월 검수된 원장 행 매핑. 상품명 대신 탭과 원본 행으로 연결한다.
 const linked = {
   전체: {
@@ -130,7 +130,7 @@ export function contents(d, p, view) {
       const name = d.labels[id];
       return id.endsWith("_hour")
         ? [name.replace("1시간", ""), n + "시간"]
-        : [name, String(n)];
+        : [name, grantQuantity(id, n)];
     });
   const desc = p.desc || p.name.split("\n- ")[1] || "";
   return desc

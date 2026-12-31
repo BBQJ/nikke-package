@@ -2,17 +2,22 @@ import { d, state, save, blank, parse, $, text, fmt, money } from "./store.js";
 import { derive } from "./math.js";
 const form = $("#values");
 $("#info").textContent =
-  d.date + " · 재화가치기준 D6~D72 · " + d.levels.length + "개 전초기지 레벨";
+  d.date +
+  " · 재화가치기준 D6~D72 + 웹 전용 단가 · " +
+  d.levels.length +
+  "개 전초기지 레벨";
 const input = ([id, name, x]) =>
   `<input name="${id}" aria-label="${text(name)}" type="number" step="${id === "G14" ? 1 : "any"}" min="${id === "G14" ? 1 : 0}" max="${id === "G14" ? d.levels.length : 1e9}" required value="${state.values[id]}">`;
 const field = (r) =>
   `<label>${text(r[1])} · ${r[0]} (기본 ${r[2]}) ${input(r)}</label>`;
 $("#won").innerHTML = field(d.resources[0]);
-const costs = d.resources.filter(([id]) => id.startsWith("D"));
+const costs = d.resources.filter(
+  ([id]) => id.startsWith("D") || id.startsWith("WEB_"),
+);
 $("#inputs").innerHTML = costs
   .map(
     (r) =>
-      `<div class="entry"><span>${text(r[1])}<span class="sub">${r[0]}</span></span><span>${fmt(r[2], 4)}</span>${input(r)}<span id="price${r[0]}"></span></div>`,
+      `<div class="entry"><span>${text(r[1])}<span class="sub">${r[0].startsWith("WEB_") ? "웹 전용" : r[0]}</span></span><span>${fmt(r[2], 4)}</span>${input(r)}<span id="price${r[0]}"></span></div>`,
   )
   .join("");
 $("#level").innerHTML = d.resources.slice(-4).map(field).join("");

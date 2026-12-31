@@ -14,6 +14,27 @@ const inspect = (b) => preview(d, JSON.stringify(b), b.batch + ".json");
 assert.throws(() => inspect(example), /예시/);
 const b = { ...example, batch: "20990101-test" };
 const item = b.offers[0];
+// 기존 nikke-web-1 파일은 신규 재화와 tabName이 없어도 기존 계산을 유지한다.
+const legacyPlan = inspect({
+  schema: b.schema,
+  batch: b.batch,
+  offers: [
+    {
+      ...item,
+      grants: [
+        { resource_id: "free_jewel", quantity: 1500 },
+        { resource_id: "advanced_ticket", quantity: 5 },
+        { resource_id: "core_hour", quantity: 180 },
+      ],
+    },
+  ],
+});
+assert.equal(legacyPlan[0].rows.전체.tabName, item.event);
+const legacyValues = derive(d, defaults(d));
+assert.equal(
+  calculate(legacyPlan[0].rows.전체, legacyValues, {}, {}, "전체").total,
+  (1500 + 5 * 300 + 180 * legacyValues.D17) * 5,
+);
 const plan = inspect(b);
 assert.deepEqual(Object.keys(plan[0].rows), ["전체", "픽업", "뽑기", "코더"]);
 const suite = {
@@ -82,7 +103,7 @@ const next = inspect({
   offers: [{ ...item, start: "2099-02-01", end: null }],
 });
 assert.notEqual(next[0].rows.전체.id, plan[0].rows.전체.id);
-console.log("등록, 12종 회귀, 29종 재화, 날짜, 중복 및 재판매 검증 통과");
+console.log("등록, 12종 회귀, 31종 재화, 날짜, 중복 및 재판매 검증 통과");
 
 import { groups, initialGroup } from "./docs/collections.js";
 assert.throws(() => inspect({ ...resale, tabName: "  " }), /탭 이름/);

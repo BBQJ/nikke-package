@@ -41,6 +41,7 @@ jobs:
           node test.mjs
           node registration.test.mjs
           node build.mjs
+          node resources.test.mjs
           node publish.test.mjs
       - name: 관리자 검증 및 회차 등록
         if: github.event_name == 'workflow_dispatch' && inputs.operation != 'rebuild'

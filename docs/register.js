@@ -90,6 +90,11 @@ export function parseFile(raw, file) {
   );
   return b;
 }
+export function grantQuantity(id, n) {
+  if (id === "high_quality_access") return n + "개";
+  if (id === "selection_recruit_ticket") return n + "장";
+  return String(n);
+}
 function makeRow(d, p, view, focus) {
   const count = Object.fromEntries(
     p.grants.map((g) => [g.resource_id, g.quantity]),
@@ -128,7 +133,9 @@ function makeRow(d, p, view, focus) {
     parts,
     source,
     desc: p.grants
-      .map((g) => d.labels[g.resource_id] + " × " + g.quantity)
+      .map(
+        (g) => d.labels[g.resource_id] + " × " + grantQuantity(g.resource_id, g.quantity),
+      )
       .join(" / "),
   };
   if (["전체", "픽업", "뽑기"].includes(view))

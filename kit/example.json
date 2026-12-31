@@ -17,7 +17,9 @@
       "grants": [
         { "resource_id": "free_jewel", "quantity": 1500 },
         { "resource_id": "advanced_ticket", "quantity": 5 },
-        { "resource_id": "core_hour", "quantity": 180 }
+        { "resource_id": "core_hour", "quantity": 180 },
+        { "resource_id": "high_quality_access", "quantity": 50 },
+        { "resource_id": "selection_recruit_ticket", "quantity": 1 }
       ]
     }
   ]
