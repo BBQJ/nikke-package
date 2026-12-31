@@ -149,6 +149,13 @@ export function visible(p, includeHidden, now = Date.now()) {
   if (p.hidden) return false;
   return !["판매 예정", "판매 종료"].includes(period(p, now));
 }
+export function isPinned(p, now = Date.now()) {
+  return (
+    p.batch === "20270101-new-year" &&
+    p.family === "selection-recruit" &&
+    period(p, now) === "판매 중"
+  );
+}
 export function tier(rate) {
   return rate >= 1 ? "excellent" : rate >= 0.8 ? "high" : "normal";
 }

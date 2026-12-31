@@ -79,6 +79,16 @@ function preview() {
  <h3>단기섬멸 1회 · ${fmt(quick, 4)} 쥬얼</h3><p>세 생산 재화 각 2시간 + 리사이클에너지 2개 + 모듈하이부스트 5개입니다. 지휘관 경험치와 랜덤 장비는 제외합니다.</p><p>회차별 소모 쥬얼 · ${d.costs.join(" / ")}</p>
  <details><summary>싱크로 레벨업에 필요한 생산 시간</summary><p>구간별 크레디트 / 배틀데이터셋 / 코어더스트 순서입니다.</p>${d.sync.map(([range, ...q]) => "<p>" + text(range) + " · " + q.map((n, i) => fmt(n / v["HIJ"[i] + 22]) + "시간").join(" / ") + "</p>").join("")}</details>`;
 }
+const ticket = form.elements.WEB_SELECTION_TICKET;
+$("#ticketDefault").hidden =
+  ticket.valueAsNumber === blank().values.WEB_SELECTION_TICKET;
+$("#ticketDefault").onclick = () => {
+  ticket.value = blank().values.WEB_SELECTION_TICKET;
+  $("#find").value = "선택 확정 모집 전용 티켓";
+  $("#find").oninput();
+  preview();
+  ticket.focus();
+};
 form.oninput = (e) => {
   if (e.target.name) preview();
 };

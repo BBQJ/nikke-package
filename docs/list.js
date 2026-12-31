@@ -6,6 +6,7 @@ import {
   christmas,
   contents,
   inGroup,
+  isPinned,
   visible,
   tier,
 } from "./collections.js";
@@ -32,6 +33,8 @@ const chips = (items) =>
         `<span class="item ${tone(name)}">${text(name)}${n ? " <strong>" + format(n) + "</strong>" : ""}</span>`,
     )
     .join("");
+const pin =
+  '<span class="fixed-pin" title="판매 중 · 상단 고정"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10v2l-1 1v6l3 3v2h-6v5l-1 2-1-2v-5H5v-2l3-3V5L7 4z" transform="rotate(35 12 12)"/></svg>고정</span> ';
 const compareSets = new Map();
 export let group = "all";
 let previousTabs;
@@ -201,7 +204,12 @@ export function renderList({
         eligible(p, view) &&
         (!only || num(p)),
     )
-    .map((p) => ({ p, items: contents(d, p, view), ...calc(p) }))
+    .map((p) => ({
+      p,
+      items: contents(d, p, view),
+      pinned: isPinned(p, now),
+      ...calc(p),
+    }))
     .filter(({ rate }) => !minimum || rate >= minimum)
     .filter(
       ({ p, items }) =>
@@ -216,6 +224,8 @@ export function renderList({
         p.refs.some((r) => String(r) === query),
     );
   list.sort((a, b) => {
+    const priority = Number(b.pinned) - Number(a.pinned);
+    if (priority) return priority;
     if (order === 0 && view === "전체") {
       const rank = (p) =>
         p.batch ? "2" + p.batch : batchOf(p, view) === christmas ? "1" : "0";
@@ -241,13 +251,13 @@ export function renderList({
   $("#metric").hidden = !$("#trio").hidden;
   $("#list").innerHTML =
     list
-      .map(({ p, items, rate }) => {
+      .map(({ p, items, rate, pinned }) => {
         const q = num(p),
           pick = picks.has(p);
         const diff = warning(p);
         const status = [
           p.hidden ? "시트 숨김" : "",
-          p.batch || p.end ? origin(p).split(" · ").at(-1) : "",
+          !pinned && (p.batch || p.end) ? origin(p).split(" · ").at(-1) : "",
           diff ? `⚠ 일반티켓 ${diff.gap}장 차이` : "",
           view === "뽑기" && p.name === "미션 패스"
             ? p.fromMain
@@ -258,7 +268,7 @@ export function renderList({
           .filter(Boolean)
           .join(" · ");
         return `<article class="row ${tier(rate)}${q ? " chosen" : ""}" data-id="${p.id}" data-row="${p.row ?? ""}">
- <button class="name" data-action="detail"><span class="title">${status ? `<em>${text(status)}</em> ` : ""}${text(p.name.split("\n- ")[0])}<span aria-hidden="true"> ›</span></span>
+ <button class="name" data-action="detail"><span class="title">${pinned ? pin : ""}${status ? `<em>${text(status)}</em> ` : ""}${text(p.name.split("\n- ")[0])}<span aria-hidden="true"> ›</span></span>
  <span class="rate">${percent(rate)}</span>
  <span class="items">${chips(items) || "상세 구성 보기"}</span>
 </button>
