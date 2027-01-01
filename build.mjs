@@ -49,6 +49,13 @@ for (const file of readdirSync("updates").sort()) {
   }
 }
 cpSync("docs", "site", { recursive: true });
+const info = readFileSync("site-info.html", "utf8");
+for (const name of ["index", "values", "admin"]) {
+  const file = "site/" + name + ".html";
+  const html = readFileSync(file, "utf8");
+  assert(html.includes("<!-- site-info -->"));
+  writeFileSync(file, html.replace("<!-- site-info -->", () => info));
+}
 writeFileSync("site/catalog.json", JSON.stringify(d));
 mkdirSync("site/kit", { recursive: true });
 for (const f of ["START.md", "resources.json", "example.json"])

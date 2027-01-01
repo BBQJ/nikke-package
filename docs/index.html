@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="ko">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  /><title>니케 패키지 효율 계산기</title
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    니케 패키지 효율 계산기</title
   ><link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="calculator.css" />
   <body class="calculator">
@@ -102,23 +104,32 @@
         <label><input type="checkbox" id="hidden" />숨김·종료 포함</label>
       </div>
       <div id="list"></div>
-      <p>
-        흐리게 표시된 탭은 이 분류에 해당 재화가 있는 상품이 없습니다. 모듈은
-        커스텀모듈만 계산하며, 코더는 코어더스트와 그로우세트·보급물자Ⅰ을
-        포함합니다.
+      <details class="usage">
+        <summary>이용 안내 · 효율 계산과 필터</summary>
+        <p>
+          효율은 선택한 재화의 환산 가치를 패키지 가격으로 나눈 비율입니다.
+          100%는 두 금액이 같다는 뜻입니다. 단가 설정에 따라 결과가 달라지며
+          실제 구매 가치를 보장하지 않습니다.
+        </p>
+        <p>
+          현재 탭의 효율이
+          <span class="score high">80% 이상 100% 미만</span>이면 파란색,
+          <span class="score excellent">100% 이상</span>이면 금색으로
+          표시합니다. 상품명을 누르면 구성과 단가별 계산을 볼 수 있습니다.
+        </p>
+        <p>
+          흐리게 표시된 탭은 해당 분류에 목적 재화가 없는 경우입니다. 모듈은
+          커스텀모듈만, 코더는 코어더스트와 그로우세트·보급물자Ⅰ을 포함합니다.
+        </p>
+        <p>
+          재화 단가, 구매 계획과 구매 완료 기록은 현재 브라우저에 저장됩니다.
+          상품 상세에서 구매 완료로 표시하면 목록에서 숨길 수 있습니다.
+        </p>
+      </details>
+      <p class="purchase-note">
+        구매 전 상품 구성, 판매 기간과 구매 한도는 게임 내 상점에서 확인하세요.
       </p>
-      <p>
-        효율은 선택한 재화의 환산 가치 ÷ 가격입니다. 100%는 두 금액이 같다는
-        뜻입니다. 현재 탭의 효율이
-        <span class="score high">80% 이상 100% 미만</span>이면 파란색,
-        <span class="score excellent">100% 이상</span>이면 금색으로 표시합니다.
-        상품명을 누르면 구성과 단가별 계산을 볼 수 있습니다.
-      </p>
-      <p>
-        비공식 팬 계산기 · 판매 여부와 구매 한도는 게임에서 확인하세요. 설정과
-        수량, 구매 완료 기록은 이 브라우저에 저장됩니다. 상품 상세에서 구매
-        완료로 표시하면 목록에서 숨길 수 있습니다.
-      </p>
+      <!-- site-info -->
     </main>
     <footer>
       <div>

@@ -573,3 +573,46 @@ dialog h2 {
 #result {
   overflow-wrap: anywhere;
 }
+
+.usage,
+.site-info {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.usage summary {
+  padding: 14px 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.usage p,
+.purchase-note,
+.site-info p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+.purchase-note {
+  margin: 0;
+}
+.usage[open] {
+  margin-bottom: 14px;
+}
+.site-info {
+  padding-top: 12px;
+}
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.site-links a {
+  font-size: 13px;
+  padding: 10px 0;
+}
+.site-links a:hover {
+  text-decoration: underline;
+}
+.site-info p span {
+  white-space: nowrap;
+  font-size: 12px;
+}
